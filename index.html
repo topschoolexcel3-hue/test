@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON HORIZON — Haute Couture du Voyage · Paris &amp; Genève</title>
+  <meta name="description" content="Maison Horizon conçoit des voyages sur-mesure d'exception, expéditions confidentielles et séjours privés aux quatre coins du monde." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display), Plus Jakarta Sans (Modern UI), JetBrains Mono (Coordinates & Figures) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root {
+      --bg-alabaster: #FAF8F5;
+      --bg-travertine: #F3EFEA;
+      --bg-obsidian: #12191D;
+      --bg-obsidian-elevated: #192228;
+      --ink-primary: #181A1B;
+      --ink-muted: #5C5852;
+      --ink-light: #FAF8F5;
+      --accent-aegean: #1B3B4B;
+      --accent-bronze: #B08D57;
+      --accent-bronze-hover: #967542;
+      --accent-sage: #2E5A44;
+      --border-light: rgba(24, 26, 27, 0.10);
+      --border-dark: rgba(250, 248, 245, 0.14);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-alabaster);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent-bronze);
+      color: #FFFFFF;
+    }
+
+    /* Typography Helpers */
+    .font-editorial {
+      font-family: var(--font-serif);
+    }
+    .font-ui {
+      font-family: var(--font-sans);
+    }
+    .font-coords {
+      font-family: var(--font-mono);
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 5.6vw, 5.15rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 3.8vw, 3.45rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Navigation Header Transition */
+    .site-header {
+      transition: background-color 0.45s var(--ease-luxury),
+                  border-color 0.45s var(--ease-luxury),
+                  padding 0.45s var(--ease-luxury),
+                  box-shadow 0.45s var(--ease-luxury);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(250, 248, 245, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-light);
+      padding-top: 0.95rem;
+      padding-bottom: 0.95rem;
+      box-shadow: 0 10px 35px -15px rgba(24, 26, 27, 0.08);
+    }
+
+    .site-header.is-scrolled .nav-text {
+      color: var(--ink-primary);
+    }
+
+    .site-header.is-scrolled .nav-subtext {
+      color: var(--ink-muted);
+    }
+
+    .site-header.is-scrolled .nav-cta {
+      background-color: var(--accent-aegean);
+      color: #FAF8F5;
+      border-color: var(--accent-aegean);
+    }
+
+    .site-header.is-scrolled .nav-cta:hover {
+      background-color: var(--accent-bronze);
+      border-color: var(--accent-bronze);
+    }
+
+    .site-header.is-scrolled .wishlist-trigger {
+      border-color: rgba(24, 26, 27, 0.18);
+      color: var(--ink-primary);
+    }
+
+    /* Delicate Underline Hover */
+    .nav-link {
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent-bronze);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s var(--ease-luxury);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Hero Slides & Ken Burns */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.3s var(--ease-luxury);
+      z-index: 0;
+    }
+    .hero-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      transition: transform 12s ease-out;
+    }
+    .hero-slide.is-active img {
+      transform: scale(1.07);
+    }
+
+    .hero-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(14, 20, 24, 0.52) 0%,
+        rgba(14, 20, 24, 0.22) 44%,
+        rgba(14, 20, 24, 0.78) 100%
+      );
+    }
+
+    /* Concierge Floating Search Bar */
+    .concierge-bar {
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 25px 60px -15px rgba(10, 15, 18, 0.35);
+    }
+
+    /* Destination Cards */
+    .dest-card {
+      transition: transform 0.55s var(--ease-luxury);
+    }
+    .dest-card-media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-color: #E5DFD6;
+    }
+    .dest-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-luxury);
+    }
+    .dest-card:hover .dest-card-media img {
+      transform: scale(1.055);
+    }
+    .dest-card-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(18, 25, 29, 0.25) 0%,
+        rgba(18, 25, 29, 0.0) 35%,
+        rgba(18, 25, 29, 0.68) 100%
+      );
+    }
+    .dest-discover-cta {
+      transform: translateY(8px);
+      opacity: 0.78;
+      transition: transform 0.4s var(--ease-luxury), opacity 0.4s var(--ease-luxury), color 0.3s ease;
+    }
+    .dest-card:hover .dest-discover-cta {
+      transform: translateY(0);
+      opacity: 1;
+      color: var(--accent-bronze);
+    }
+
+    /* Asymmetric Stagger on Large Desktop */
+    @media (min-width: 1024px) {
+      .dest-grid > article:nth-child(3n + 2) {
+        transform: translateY(2.25rem);
+      }
+      .dest-grid > article:nth-child(3n + 2):hover {
+        transform: translateY(1.85rem);
+      }
+      .dest-grid > article:not(:nth-child(3n + 2)):hover {
+        transform: translateY(-0.4rem);
+      }
+    }
+
+    /* Filter Pill */
+    .filter-pill {
+      border: 1px solid var(--border-light);
+      color: var(--ink-muted);
+      background: transparent;
+      transition: all 0.35s var(--ease-luxury);
+    }
+    .filter-pill:hover {
+      border-color: var(--accent-bronze);
+      color: var(--ink-primary);
+    }
+    .filter-pill.is-active {
+      background-color: var(--accent-aegean);
+      border-color: var(--accent-aegean);
+      color: #FAF8F5;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .hero-slide img {
+        transition: none !important;
+      }
+    }
+
+    /* Custom Range Slider for Atelier Configurator */
+    input[type="range"].luxury-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: rgba(24, 26, 27, 0.18);
+      outline: none;
+    }
+    input[type="range"].luxury-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-aegean);
+      border: 2px solid #FAF8F5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    input[type="range"].luxury-range::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      background: var(--accent-bronze);
+    }
+
+    /* Modal & Drawer Backdrop */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-luxury);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(24px) scale(0.985);
+      transition: transform 0.45s var(--ease-luxury);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-luxury);
+    }
+    .modal-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Signature Itinerary Step Active State */
+    .itinerary-step {
+      border-left: 1px solid rgba(250, 248, 245, 0.16);
+      transition: all 0.35s var(--ease-luxury);
+    }
+    .itinerary-step.is-active {
+      border-left: 2px solid var(--accent-bronze);
+      background: rgba(250, 248, 245, 0.04);
+    }
+
+    /* Atelier Choice Cards Active States */
+    .style-choice,
+    .tier-choice {
+      background-color: var(--bg-alabaster);
+      border: 1px solid rgba(24, 26, 27, 0.12);
+      color: var(--ink-primary);
+      transition: all 0.3s var(--ease-luxury);
+    }
+    .style-choice:hover,
+    .tier-choice:hover {
+      border-color: var(--accent-bronze);
+    }
+    .style-choice .choice-sub,
+    .tier-choice .choice-sub {
+      color: var(--ink-muted);
+      transition: color 0.3s var(--ease-luxury);
+    }
+    .style-choice.is-selected,
+    .tier-choice.is-selected {
+      background-color: var(--accent-aegean);
+      border-color: var(--accent-aegean);
+      color: #FAF8F5;
+    }
+    .style-choice.is-selected .choice-sub,
+    .tier-choice.is-selected .choice-sub {
+      color: rgba(250, 248, 245, 0.80);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-alabaster);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C2B8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-bronze);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#B08D57] selection:text-white">
+
+  <!-- =========================================================
+       STICKY NAVIGATION HEADER
+  ========================================================== -->
+  <header id="siteHeader" class="site-header fixed top-0 left-0 right-0 z-40 py-6 px-6 md:px-12 lg:px-16">
+    <div class="max-w-[1380px] mx-auto flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#" class="group flex items-center gap-3.5 focus:outline-none" aria-label="Maison Horizon Accueil">
+        <span class="w-9 h-9 rounded-full border border-white/35 flex items-center justify-center nav-text text-[#FAF8F5] transition-colors group-hover:border-[#B08D57]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="12,5 14.2,12 12,19 9.8,12" fill="currentColor" fill-opacity="0.25" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+          </svg>
+        </span>
+        <div>
+          <span class="block font-editorial text-xl md:text-2xl tracking-[0.14em] uppercase nav-text text-[#FAF8F5] leading-none">
+            Maison Horizon
+          </span>
+          <span class="block font-coords text-[10px] tracking-[0.22em] uppercase nav-subtext text-white/70 mt-1">
+            Paris · Genève
+          </span>
+        </div>
+      </a>
+
+      <!-- Primary Desktop Links (4 top-level items) -->
+      <nav class="hidden lg:flex items-center gap-10" aria-label="Navigation principale">
+        <a href="#destinations" class="nav-link text-xs tracking-[0.16em] uppercase font-medium nav-text text-[#FAF8F5]/95">Destinations</a>
+        <a href="#itineraires" class="nav-link text-xs tracking-[0.16em] uppercase font-medium nav-text text-[#FAF8F5]/95">Carnets d’Exception</a>
+        <a href="#savoir-faire" class="nav-link text-xs tracking-[0.16em] uppercase font-medium nav-text text-[#FAF8F5]/95">Savoir-Faire</a>
+        <a href="#journal" class="nav-link text-xs tracking-[0.16em] uppercase font-medium nav-text text-[#FAF8F5]/95">Journal</a>
+      </nav>
+
+      <!-- Right Actions: Carnet de Souhaits + Bespoke CTA + Mobile Trigger -->
+      <div class="flex items-center gap-3 md:gap-4">
+        <button
+          id="openWishlistBtn"
+          type="button"
+          class="wishlist-trigger relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/30 text-[#FAF8F5] text-xs tracking-[0.12em] uppercase transition hover:border-[#B08D57] cursor-pointer"
+          aria-label="Ouvrir mon carnet de souhaits"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="hidden sm:inline">Carnet</span>
+          <span id="wishlistCountBadge" class="font-coords text-[11px] w-5 h-5 rounded-full bg-[#B08D57] text-white inline-flex items-center justify-center">0</span>
+        </button>
+
+        <a
+          href="#atelier"
+          class="nav-cta hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/40 bg-white/10 backdrop-blur-md text-[#FAF8F5] text-xs tracking-[0.15em] uppercase font-medium transition duration-300 hover:bg-[#B08D57] hover:border-[#B08D57]"
+        >
+          <span>Créer Mon Voyage</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-full border border-white/30 nav-text text-[#FAF8F5] cursor-pointer"
+          aria-label="Menu mobile"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileMenuModal" class="modal-backdrop fixed inset-0 z-50 bg-[#12191D]/70 backdrop-blur-sm lg:hidden" aria-hidden="true">
+    <div class="drawer-panel ml-auto w-full max-w-sm h-full bg-[#FAF8F5] text-[#181A1B] p-8 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-black/10">
+          <div>
+            <span class="font-editorial text-xl tracking-[0.14em] uppercase block">Maison Horizon</span>
+            <span class="font-coords text-[10px] tracking-[0.2em] text-[#5C5852] uppercase">Haute Voyagerie</span>
+          </div>
+          <button id="closeMobileMenuBtn" type="button" class="p-2 rounded-full border border-black/15 hover:border-[#B08D57] cursor-pointer" aria-label="Fermer le menu">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-10 flex flex-col gap-6">
+          <a href="#destinations" class="mobile-nav-link font-editorial text-3xl text-[#181A1B] hover:text-[#B08D57] transition">Destinations</a>
+          <a href="#itineraires" class="mobile-nav-link font-editorial text-3xl text-[#181A1B] hover:text-[#B08D57] transition">Carnets d’Exception</a>
+          <a href="#savoir-faire" class="mobile-nav-link font-editorial text-3xl text-[#181A1B] hover:text-[#B08D57] transition">Savoir-Faire</a>
+          <a href="#journal" class="mobile-nav-link font-editorial text-3xl text-[#181A1B] hover:text-[#B08D57] transition">Journal</a>
+          <a href="#atelier" class="mobile-nav-link font-editorial text-3xl text-[#B08D57] italic">L’Atelier Sur-Mesure →</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-black/10 text-xs text-[#5C5852] space-y-2">
+        <p class="font-coords uppercase tracking-widest text-[11px] text-[#181A1B]">Salon Privé Paris</p>
+        <p>24 Place Vendôme, 75001 Paris</p>
+        <p class="font-coords text-[#1B3B4B] pt-1">+33 (0)1 86 95 40 12</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HERO SECTION (100vh FULL-BLEED + CONCIERGE BAR)
+  ========================================================== -->
+  <section class="relative min-h-[760px] lg:h-screen w-full flex flex-col justify-between overflow-hidden bg-[#12191D] text-[#FAF8F5]">
+    <!-- Ambient Background Slides -->
+    <div id="heroSlidesContainer" class="absolute inset-0">
+      <div class="hero-slide is-active" data-index="0" data-location="Ravello &amp; Côte Amalfitaine, Italie" data-coords="40°38'56&quot;N · 14°36'42&quot;E">
+        <img src="https://images.pexels.com/photos/35424337/pexels-photo-35424337.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Crépuscule doré sur les falaises de la Côte Amalfitaine" />
+      </div>
+      <div class="hero-slide" data-index="1" data-location="Sanctuaire Privé sur l'Océan Indien" data-coords="04°10'12&quot;S · 73°30'34&quot;E">
+        <img src="https://images.pexels.com/photos/31817160/pexels-photo-31817160.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Villa privée avec piscine à débordement face au coucher de soleil" />
+      </div>
+      <div class="hero-slide" data-index="2" data-location="Parc National Torres del Paine, Patagonie" data-coords="50°56'32&quot;S · 73°24'18&quot;O">
+        <img src="https://images.pexels.com/photos/37434198/pexels-photo-37434198.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Sommets granitiques et eaux turquoise de Patagonie" />
+      </div>
+    </div>
+
+    <!-- Subtle Editorial Dark Gradient Scrim -->
+    <div class="hero-scrim absolute inset-0 z-10 pointer-events-none"></div>
+
+    <!-- Spacer for Header -->
+    <div class="h-24 shrink-0"></div>
+
+    <!-- Center Editorial Copy -->
+    <div class="relative z-20 max-w-[1380px] w-full mx-auto px-6 md:px-12 lg:px-16 my-auto pt-8 pb-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-3 mb-6">
+          <span class="w-8 h-[1px] bg-[#B08D57]"></span>
+          <span class="eyebrow text-[#E8DFD1]">Haute Couture du Voyage · Depuis 2011</span>
+        </div>
+
+        <h1 class="hero-headline text-[#FAF8F5]">
+          L’Art du Voyage <br />
+          <span class="italic font-light text-[#EFE6D5]">Cousu Main,</span> Hors du Temps.
+        </h1>
+
+        <p class="mt-6 text-base md:text-lg text-[#FAF8F5]/85 font-light max-w-xl leading-relaxed">
+          Des demeures confidentielles aux terres les plus reculées, nos architectes du voyage dessinent votre odyssée privée avec une discrétion et une exigence absolues.
+        </p>
+
+        <!-- Ambient Slide Telemetry & Switcher -->
+        <div class="mt-8 flex flex-wrap items-center gap-4 text-xs text-white/80">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/25 backdrop-blur-md border border-white/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B08D57] animate-pulse"></span>
+            <span id="heroLocationLabel" class="font-medium tracking-wide">Ravello &amp; Côte Amalfitaine, Italie</span>
+            <span class="text-white/35">|</span>
+            <span id="heroCoordsLabel" class="font-coords text-[11px] text-[#E8DFD1]">40°38'56"N · 14°36'42"E</span>
+          </div>
+
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Choisir le panorama">
+            <button type="button" class="hero-dot w-8 h-1 rounded-full bg-[#B08D57] transition-all cursor-pointer" data-slide="0" aria-label="Panorama 1"></button>
+            <button type="button" class="hero-dot w-5 h-1 rounded-full bg-white/35 hover:bg-white/70 transition-all cursor-pointer" data-slide="1" aria-label="Panorama 2"></button>
+            <button type="button" class="hero-dot w-5 h-1 rounded-full bg-white/35 hover:bg-white/70 transition-all cursor-pointer" data-slide="2" aria-label="Panorama 3"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Bespoke Concierge Search Bar -->
+    <div class="relative z-20 max-w-[1380px] w-full mx-auto px-6 md:px-12 lg:px-16 pb-8 lg:pb-12">
+      <form id="conciergeSearchForm" class="concierge-bar rounded-2xl p-3 md:p-4 text-[#181A1B]">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-0 items-center">
+          <!-- Field 1: Région -->
+          <div class="md:col-span-3 px-4 py-2 md:border-r border-black/10">
+            <label for="searchRegion" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C5852] mb-1">
+              Horizon &amp; Région
+            </label>
+            <select id="searchRegion" class="w-full bg-transparent text-sm font-medium text-[#181A1B] focus:outline-none cursor-pointer">
+              <option value="all">Toutes les Collections</option>
+              <option value="mediterranee">Méditerranée Secrète</option>
+              <option value="asie">Asie Éternelle</option>
+              <option value="deserts">Déserts &amp; Safaris</option>
+              <option value="polaires">Terres Polaires &amp; Australes</option>
+              <option value="iles">Îles &amp; Atolls Privés</option>
+            </select>
+          </div>
+
+          <!-- Field 2: Style d'Expérience -->
+          <div class="md:col-span-3 px-4 py-2 md:border-r border-black/10">
+            <label for="searchStyle" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C5852] mb-1">
+              Atmosphère
+            </label>
+            <select id="searchStyle" class="w-full bg-transparent text-sm font-medium text-[#181A1B] focus:outline-none cursor-pointer">
+              <option value="all">Toutes les Envies</option>
+              <option value="sanctuaire">Sanctuaire &amp; Art de Vivre</option>
+              <option value="expedition">Expédition &amp; Grands Espaces</option>
+              <option value="culture">Culture &amp; Accès Privés</option>
+            </select>
+          </div>
+
+          <!-- Field 3: Saison -->
+          <div class="md:col-span-3 px-4 py-2">
+            <label for="searchSeason" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C5852] mb-1">
+              Période Souhaitée
+            </label>
+            <select id="searchSeason" class="w-full bg-transparent text-sm font-medium text-[#181A1B] focus:outline-none cursor-pointer">
+              <option value="all">Toute l’année</option>
+              <option value="Printemps – Été">Printemps – Été (Avr. – Sept.)</option>
+              <option value="Automne Doré">Automne Doré (Sept. – Nov.)</option>
+              <option value="Hiver Austral">Hiver &amp; Été Austral (Déc. – Mars)</option>
+            </select>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="md:col-span-3 pl-0 md:pl-3">
+            <button
+              type="submit"
+              class="w-full py-4 px-6 rounded-xl bg-[#1B3B4B] hover:bg-[#B08D57] text-[#FAF8F5] text-xs uppercase tracking-[0.16em] font-medium transition duration-300 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span>Explorer la Collection</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EDITORIAL CREDIBILITY RIBBON
+  ========================================================== -->
+  <section class="border-b border-black/10 bg-[#FAF8F5]">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 lg:px-16 py-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-center lg:text-left">
+        <div class="lg:border-r border-black/10 lg:pr-6">
+          <p class="font-coords text-xl md:text-2xl text-[#1B3B4B]">42 Territoires</p>
+          <p class="text-xs text-[#5C5852] mt-1 tracking-wide">Repérés en personne par nos éclaireurs</p>
+        </div>
+        <div class="lg:border-r border-black/10 lg:pr-6">
+          <p class="font-coords text-xl md:text-2xl text-[#1B3B4B]">Conciergerie 24/7</p>
+          <p class="text-xs text-[#5C5852] mt-1 tracking-wide">Ligne directe dédiée avant et pendant le voyage</p>
+        </div>
+        <div class="lg:border-r border-black/10 lg:pr-6">
+          <p class="font-coords text-xl md:text-2xl text-[#1B3B4B]">100 % Cousu Main</p>
+          <p class="text-xs text-[#5C5852] mt-1 tracking-wide">Aucun départ standardisé, chaque carnet est unique</p>
+        </div>
+        <div>
+          <p class="font-coords text-xl md:text-2xl text-[#1B3B4B]">Accès Privés</p>
+          <p class="text-xs text-[#5C5852] mt-1 tracking-wide">Visites hors-ouverture, yachts &amp; réserves secrètes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 01: COLLECTIONS & DESTINATIONS D'EXCEPTION
+  ========================================================== -->
+  <section id="destinations" class="py-24 lg:py-32 px-6 md:px-12 lg:px-16 max-w-[1380px] mx-auto">
+    <!-- Section Header -->
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-black/10">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="font-coords text-xs text-[#B08D57]">01 / COLLECTIONS</span>
+          <span class="w-8 h-[1px] bg-[#B08D57]/60"></span>
+          <span class="eyebrow text-[#5C5852]">Édition 2026</span>
+        </div>
+        <h2 class="section-title text-[#181A1B]">
+          Terres d’Émotion &amp; <span class="italic text-[#1B3B4B]">Sanctuaires Privés</span>
+        </h2>
+      </div>
+
+      <p class="text-sm md:text-base text-[#5C5852] max-w-md leading-relaxed">
+        Six odyssées signatures façonnées par nos spécialistes. Chaque itinéraire se module entièrement selon votre rythme, vos hôtes et vos désirs.
+      </p>
+    </div>
+
+    <!-- Filter Bar & Sort Controls -->
+    <div class="reveal mt-8 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrer par région">
+        <button type="button" data-filter="all" class="filter-pill is-active px-4 py-2 rounded-full text-xs uppercase tracking-[0.13em] font-medium cursor-pointer">
+          Tout Voir
+        </button>
+        <button type="button" data-filter="mediterranee" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.13em] font-medium cursor-pointer">
+          Méditerranée
+        </button>
+        <button type="button" data-filter="asie" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.13em] font-medium cursor-pointer">
+          Asie
+        </button>
+        <button type="button" data-filter="deserts" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.13em] font-medium cursor-pointer">
+          Déserts &amp; Safaris
+        </button>
+        <button type="button" data-filter="polaires" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.13em] font-medium cursor-pointer">
+          Polaires &amp; Australs
+        </button>
+        <button type="button" data-filter="iles" class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-[0.13em] font-medium cursor-pointer">
+          Îles Privées
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 self-start md:self-auto">
+        <span id="activeFilterCount" class="font-coords text-xs text-[#5C5852]">6 itinéraires</span>
+        <span class="text-black/15">|</span>
+        <label for="sortDestinations" class="sr-only">Trier par</label>
+        <select id="sortDestinations" class="bg-transparent text-xs uppercase tracking-[0.13em] font-medium text-[#181A1B] focus:outline-none cursor-pointer">
+          <option value="featured">Sélection Maison</option>
+          <option value="price-asc">Budget croissant</option>
+          <option value="price-desc">Prestige absolu</option>
+          <option value="duration-desc">Longues odyssées</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Asymmetric 3-Column Destination Grid (Populated via JS for seamless filtering/sorting/modals) -->
+    <div id="destinationsGrid" class="dest-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 lg:pb-10">
+      <!-- Rendered dynamically by Vanilla JS -->
+    </div>
+
+    <!-- Empty Filter Fallback -->
+    <div id="emptyFilterState" class="hidden py-20 text-center bg-[#F3EFEA] rounded-2xl px-6">
+      <p class="font-editorial text-3xl text-[#181A1B]">Aucun carnet pré-établi ne correspond exactement à ce filtre.</p>
+      <p class="text-sm text-[#5C5852] mt-2 max-w-md mx-auto">
+        Nos architectes créent chaque voyage à partir d’une page blanche selon vos critères précis.
+      </p>
+      <button id="resetFiltersBtn" type="button" class="mt-6 px-6 py-3 rounded-full bg-[#1B3B4B] text-white text-xs uppercase tracking-[0.15em] hover:bg-[#B08D57] transition cursor-pointer">
+        Réinitialiser la sélection
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 02: CARNETS D'EXCEPTION (DARK EDITORIAL SHOWCASE)
+  ========================================================== -->
+  <section id="itineraires" class="bg-[#12191D] text-[#FAF8F5] py-24 lg:py-32">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 lg:px-16">
+      <!-- Header + Signature Tabs -->
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-coords text-xs text-[#B08D57]">02 / CARNETS D’EXCEPTION</span>
+            <span class="w-8 h-[1px] bg-[#B08D57]/60"></span>
+            <span class="eyebrow text-white/60">Grands Récits</span>
+          </div>
+          <h2 class="section-title text-[#FAF8F5]">
+            L’Architecture d’une <span class="italic text-[#E4D5B7]">Grande Traversée</span>
+          </h2>
+        </div>
+
+        <!-- 3 Signature Voyage Switchers -->
+        <div id="signatureVoyageTabs" class="flex flex-wrap gap-2">
+          <button type="button" data-voyage="japon" class="sig-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] bg-[#B08D57] text-[#12191D] font-semibold transition cursor-pointer">
+            01 · Archipel Nippon
+          </button>
+          <button type="button" data-voyage="patagonie" class="sig-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] border border-white/20 text-white/80 hover:border-[#B08D57] transition cursor-pointer">
+            02 · Confins de Patagonie
+          </button>
+          <button type="button" data-voyage="sahara" class="sig-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] border border-white/20 text-white/80 hover:border-[#B08D57] transition cursor-pointer">
+            03 · Dunes &amp; Kasbahs
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Split-Screen Journey Explorer -->
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <!-- Left Column: Visual Showcase + Telemetry -->
+        <div class="reveal lg:col-span-6 relative">
+          <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-[#192228]">
+            <img
+              id="sigImage"
+              src="https://images.pexels.com/photos/16007581/pexels-photo-16007581.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"
+              alt="Jardin de temple secret à Kyoto en automne"
+              class="w-full h-full object-cover transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#12191D]/90 via-transparent to-black/20"></div>
+
+            <!-- Top Telemetry Pill -->
+            <div class="absolute top-5 left-5 right-5 flex items-center justify-between">
+              <span id="sigBadge" class="px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] uppercase tracking-[0.16em] text-[#E4D5B7]">
+                14 Jours · Automne &amp; Printemps
+              </span>
+              <span id="sigCoords" class="font-coords text-[11px] px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white/85">
+                35°00'42"N · 135°46'05"E
+              </span>
+            </div>
+
+            <!-- Bottom Curator Note -->
+            <div class="absolute bottom-6 left-6 right-6 p-5 rounded-xl bg-[#12191D]/75 backdrop-blur-md border border-white/12">
+              <p class="eyebrow text-[#B08D57] mb-1.5">Privilège Maison Horizon</p>
+              <p id="sigPrivilege" class="font-editorial text-xl md:text-2xl text-[#FAF8F5] leading-snug">
+                « Méditation privée à l’aube avec le maître d’un sous-temple de Daitoku-ji strictement fermé au public. »
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Narrative + Clickable Day-by-Day Steps -->
+        <div class="reveal lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-coords text-white/60 mb-3">
+              <span id="sigRouteCode">ITINÉRAIRE RÉF. MH-JP01</span>
+              <span id="sigPrice">À partir de 11 800 € / pers.</span>
+            </div>
+
+            <h3 id="sigTitle" class="font-editorial text-3xl md:text-4xl text-[#FAF8F5] leading-tight">
+              La Grande Traversée Nippone : De Tokyo aux Sanctuaires de la Mer Intérieure
+            </h3>
+
+            <p id="sigIntro" class="mt-4 text-sm md:text-base text-white/75 leading-relaxed font-light">
+              Un dialogue subtil entre avant-garde architecturale, jardins de mousse centenaires et hospitalité <em class="italic text-white">omotenashi</em> dans les ryokans les plus confidentiels de l’archipel.
+            </p>
+
+            <!-- Step-by-Step Interactive Timeline -->
+            <div id="sigStepsContainer" class="mt-8 space-y-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="mt-10 pt-8 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.16em] text-white/50">Accompagnement</span>
+              <span class="text-sm text-white/90">Chauffeur privé, interprète culturel &amp; transferts Shinkansen Green Car</span>
+            </div>
+            <button
+              id="customizeSigBtn"
+              type="button"
+              class="px-6 py-3.5 rounded-full bg-[#B08D57] hover:bg-[#967542] text-[#12191D] font-semibold text-xs uppercase tracking-[0.15em] transition cursor-pointer"
+            >
+              Adapter ce Carnet →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 03: SAVOIR-FAIRE & PHILOSOPHIE DU SUR-MESURE
+  ========================================================== -->
+  <section id="savoir-faire" class="py-24 lg:py-32 px-6 md:px-12 lg:px-16 max-w-[1380px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left Editorial Photography Composition -->
+      <div class="reveal lg:col-span-6 relative">
+        <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-[#E5DFD6] shadow-lg">
+          <img
+            src="https://images.pexels.com/photos/39836709/pexels-photo-39836709.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+            alt="Suite minimaliste aux matières naturelles sélectionnée par Maison Horizon"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Secondary Floating Vignette Card -->
+        <div class="hidden sm:block w-64 rounded-xl overflow-hidden border-4 border-[#FAF8F5] shadow-xl -mt-20 ml-auto mr-6 relative z-10 bg-[#F3EFEA]">
+          <img
+            src="https://images.pexels.com/photos/39836718/pexels-photo-39836718.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+            alt="Architecture intérieure artisanale en bois et pierre"
+            class="w-full h-40 object-cover"
+          />
+          <div class="p-3.5">
+            <p class="font-coords text-[10px] uppercase tracking-widest text-[#B08D57]">Curation Hôtelière</p>
+            <p class="font-editorial text-base text-[#181A1B] mt-0.5 leading-snug">Seulement 1 adresse retenue sur 20 visitées.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Manifesto & 3 Pillars -->
+      <div class="reveal lg:col-span-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="font-coords text-xs text-[#B08D57]">03 / SAVOIR-FAIRE</span>
+          <span class="w-8 h-[1px] bg-[#B08D57]/60"></span>
+          <span class="eyebrow text-[#5C5852]">L’Esprit de la Maison</span>
+        </div>
+
+        <h2 class="section-title text-[#181A1B]">
+          Le Luxe véritable est celui de <span class="italic text-[#1B3B4B]">l’Intimité retrouvée.</span>
+        </h2>
+
+        <p class="mt-5 text-sm md:text-base text-[#5C5852] leading-relaxed">
+          Loin des circuits balisés, Maison Horizon cultive un carnet d’adresses vivant : conservateurs de musées, capitaines de caïques, guides naturalistes et propriétaires de domaines historiques qui n’ouvrent leurs portes qu’à nos hôtes.
+        </p>
+
+        <!-- 3 Architectural Pillars separated by hairlines -->
+        <div class="mt-10 divide-y divide-black/10 border-t border-b border-black/10">
+          <div class="py-6 flex gap-5 items-start">
+            <span class="font-coords text-xs text-[#B08D57] pt-1">I.</span>
+            <div>
+              <h3 class="font-editorial text-2xl text-[#181A1B]">Accès Confidentiels &amp; Hors-Ouverture</h3>
+              <p class="text-sm text-[#5C5852] mt-1.5 leading-relaxed">
+                Visite privée d’un palais vénitien à la lueur des flambeaux, bivouac éphémère dressé pour vous seul au cœur du Namib ou rencontre dans l’atelier d’un maître céramiste à Kyoto.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex gap-5 items-start">
+            <span class="font-coords text-xs text-[#B08D57] pt-1">II.</span>
+            <div>
+              <h3 class="font-editorial text-2xl text-[#181A1B]">Un Architecte Dédié &amp; Veille 24h/24</h3>
+              <p class="text-sm text-[#5C5852] mt-1.5 leading-relaxed">
+                De la première esquisse dans notre salon parisien jusqu’à votre retour, votre conseiller personnel coordonne chaque transition et ajuste votre programme selon vos envies spontanées.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex gap-5 items-start">
+            <span class="font-coords text-xs text-[#B08D57] pt-1">III.</span>
+            <div>
+              <h3 class="font-editorial text-2xl text-[#181A1B]">Fluidité &amp; Logistique Invisible</h3>
+              <p class="text-sm text-[#5C5852] mt-1.5 leading-relaxed">
+                Accueil VIP au pied de l’avion, transferts en hélicoptère ou hydravion privé, acheminement préalable de vos bagages : ne gardez que l’émerveillement pur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 04: PAROLES D'HÔTES & JOURNAL DE LA MAISON
+  ========================================================== -->
+  <section id="journal" class="bg-[#F3EFEA] py-24 lg:py-32 border-t border-b border-black/8">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 lg:px-16">
+      <!-- Part A: Editorial Testimonial Carousel -->
+      <div class="reveal max-w-4xl mx-auto text-center pb-20 border-b border-black/10">
+        <span class="eyebrow text-[#B08D57]">Confidences de Retour</span>
+
+        <blockquote class="mt-8 min-h-[170px] flex flex-col justify-center">
+          <p id="testimonialQuote" class="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-[#181A1B] leading-snug transition-opacity duration-500">
+            « Nous pensions connaître l’Italie ; Maison Horizon nous a offert une Côte Amalfitaine secrète, en voilier privé et jardins suspendus, loin de toute agitation. Une parenthèse d’une grâce absolue. »
+          </p>
+          <footer class="mt-6">
+            <cite id="testimonialAuthor" class="not-italic font-medium text-xs uppercase tracking-[0.18em] text-[#1B3B4B] block">
+              Éléonore &amp; Marc de V. · Genève
+            </cite>
+            <span id="testimonialTrip" class="font-coords text-[11px] text-[#5C5852] mt-1 block">
+              Odyssée Amalfi &amp; Capri Confidentiel · Septembre 2025
+            </span>
+          </footer>
+        </blockquote>
+
+        <div class="mt-8 flex items-center justify-center gap-4">
+          <button id="prevTestimonialBtn" type="button" class="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-[#181A1B] hover:border-[#B08D57] hover:text-[#B08D57] transition cursor-pointer" aria-label="Témoignage précédent">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <span id="testimonialIndexLabel" class="font-coords text-xs text-[#5C5852]">01 / 03</span>
+          <button id="nextTestimonialBtn" type="button" class="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center text-[#181A1B] hover:border-[#B08D57] hover:text-[#B08D57] transition cursor-pointer" aria-label="Témoignage suivant">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Part B: Journal d'Exploration (2 Curated Editorial Articles) -->
+      <div class="pt-20">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-coords text-xs text-[#B08D57]">04 / LE JOURNAL</span>
+              <span class="w-8 h-[1px] bg-[#B08D57]/60"></span>
+              <span class="eyebrow text-[#5C5852]">Cahiers d’Inspiration</span>
+            </div>
+            <h2 class="section-title text-[#181A1B]">Chroniques &amp; <span class="italic text-[#1B3B4B]">Regards d’Éclaireurs</span></h2>
+          </div>
+          <p class="text-xs uppercase tracking-[0.16em] text-[#5C5852]">Parution trimestrielle · Numéro 18</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- Article 1 -->
+          <article class="reveal group cursor-pointer" data-article="ryokan">
+            <div class="overflow-hidden rounded-xl aspect-[16/10] bg-[#E5DFD6]">
+              <img
+                src="https://images.pexels.com/photos/31167930/pexels-photo-31167930.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"
+                alt="Érables rouges d'automne surplombant Kyoto"
+                class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+            <div class="mt-5">
+              <div class="flex items-center gap-3 text-[11px] font-coords uppercase text-[#5C5852]">
+                <span class="text-[#B08D57]">Art de Vivre</span>
+                <span>·</span>
+                <span>Lecture 4 min</span>
+              </div>
+              <h3 class="font-editorial text-2xl md:text-3xl text-[#181A1B] mt-2 group-hover:text-[#1B3B4B] transition">
+                L’Éloge de la Pénombre : Cinq Ryokans Secrets dans les Montagnes de Kyoto
+              </h3>
+              <p class="text-sm text-[#5C5852] mt-2 leading-relaxed">
+                Sources thermales privées en bois de cyprès hinoki et cuisine kaiseki de saison : carnet de route de notre directrice Asie.
+              </p>
+              <span class="inline-flex items-center gap-2 mt-4 text-xs uppercase tracking-[0.15em] font-medium text-[#1B3B4B] group-hover:text-[#B08D57] transition">
+                Lire la chronique →
+              </span>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="reveal reveal-delay-1 group cursor-pointer" data-article="polynesie">
+            <div class="overflow-hidden rounded-xl aspect-[16/10] bg-[#E5DFD6]">
+              <img
+                src="https://images.pexels.com/photos/34010770/pexels-photo-34010770.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"
+                alt="Voilier privé naviguant sur un lagon turquoise de Polynésie"
+                class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+            <div class="mt-5">
+              <div class="flex items-center gap-3 text-[11px] font-coords uppercase text-[#5C5852]">
+                <span class="text-[#B08D57]">Navigation Privée</span>
+                <span>·</span>
+                <span>Lecture 5 min</span>
+              </div>
+              <h3 class="font-editorial text-2xl md:text-3xl text-[#181A1B] mt-2 group-hover:text-[#1B3B4B] transition">
+                Polynésie Confidentielle : Dériver d’Atoll en Motu en Catamaran avec Équipage
+              </h3>
+              <p class="text-sm text-[#5C5852] mt-2 leading-relaxed">
+                Pourquoi les îles Sous-le-Vent et les Tuamotu offrent aujourd’hui le dernier sanctuaire maritime véritablement vierge du Pacifique Sud.
+              </p>
+              <span class="inline-flex items-center gap-2 mt-4 text-xs uppercase tracking-[0.15em] font-medium text-[#1B3B4B] group-hover:text-[#B08D57] transition">
+                Lire la chronique →
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 05: L'ATELIER SUR-MESURE (INTERACTIVE CONFIGURATOR)
+  ========================================================== -->
+  <section id="atelier" class="py-24 lg:py-32 px-6 md:px-12 lg:px-16 max-w-[1380px] mx-auto">
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left Editorial Invitation & Live Summary -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="font-coords text-xs text-[#B08D57]">05 / L’ATELIER</span>
+          <span class="w-8 h-[1px] bg-[#B08D57]/60"></span>
+          <span class="eyebrow text-[#5C5852]">Esquisse Privée</span>
+        </div>
+
+        <h2 class="section-title text-[#181A1B]">
+          Dessinons ensemble votre <span class="italic text-[#1B3B4B]">Prochain Horizon.</span>
+        </h2>
+
+        <p class="mt-4 text-sm md:text-base text-[#5C5852] leading-relaxed">
+          Confiez-nous vos premières inspirations en trois étapes rapides. Un architecte spécialiste de la destination vous contactera sous 24 heures ouvrées avec une première esquisse personnalisée.
+        </p>
+
+        <!-- Live Project Esquisse Card -->
+        <div class="mt-8 p-6 rounded-2xl bg-[#F3EFEA] border border-black/10 space-y-4">
+          <div class="flex items-center justify-between border-b border-black/10 pb-3">
+            <span class="eyebrow text-[#1B3B4B]">Aperçu de votre Esquisse</span>
+            <span id="summaryStepLabel" class="font-coords text-xs text-[#B08D57]">Étape 1 / 3</span>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between gap-4">
+              <span class="text-[#5C5852]">Destination pressentie</span>
+              <span id="summaryDest" class="font-medium text-[#181A1B] text-right">À définir ensemble</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-[#5C5852]">Esprit du voyage</span>
+              <span id="summaryStyle" class="font-medium text-[#181A1B] text-right">Sanctuaire &amp; Détente</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-[#5C5852]">Durée &amp; Voyageurs</span>
+              <span id="summaryDurationGuests" class="font-coords text-xs text-[#181A1B] text-right">10 nuits · 2 voyageurs</span>
+            </div>
+            <div class="flex justify-between gap-4">
+              <span class="text-[#5C5852]">Niveau d’hébergement</span>
+              <span id="summaryTier" class="font-medium text-[#181A1B] text-right">Palaces &amp; Lodges Privés</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-black/10 flex items-baseline justify-between">
+            <span class="text-xs uppercase tracking-[0.14em] text-[#5C5852]">Budget indicatif estimé</span>
+            <span id="summaryEstimate" class="font-coords text-lg font-medium text-[#1B3B4B]">~ 9 200 € / pers.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive 3-Step Form -->
+      <div class="lg:col-span-7 bg-[#F3EFEA] rounded-2xl p-6 sm:p-10 border border-black/10 shadow-sm">
+        <!-- Step Progress Bar -->
+        <div class="grid grid-cols-3 gap-3 mb-8">
+          <button type="button" data-goto-step="1" class="atelier-step-tab text-left pb-3 border-b-2 border-[#1B3B4B] cursor-pointer">
+            <span class="font-coords text-[11px] text-[#B08D57] block">01</span>
+            <span class="text-xs uppercase tracking-[0.13em] font-semibold text-[#181A1B]">Inspirations</span>
+          </button>
+          <button type="button" data-goto-step="2" class="atelier-step-tab text-left pb-3 border-b-2 border-black/10 cursor-pointer">
+            <span class="font-coords text-[11px] text-[#5C5852] block">02</span>
+            <span class="text-xs uppercase tracking-[0.13em] font-medium text-[#5C5852]">Rythme &amp; Confort</span>
+          </button>
+          <button type="button" data-goto-step="3" class="atelier-step-tab text-left pb-3 border-b-2 border-black/10 cursor-pointer">
+            <span class="font-coords text-[11px] text-[#5C5852] block">03</span>
+            <span class="text-xs uppercase tracking-[0.13em] font-medium text-[#5C5852]">Rendez-Vous</span>
+          </button>
+        </div>
+
+        <form id="bespokeAtelierForm" novalidate>
+          <!-- STEP 1: INSPIRATIONS -->
+          <div id="atelierStep1" class="space-y-7">
+            <div>
+              <label for="configDestination" class="block text-xs uppercase tracking-[0.15em] font-semibold text-[#181A1B] mb-2.5">
+                Quelle terre vous appelle ?
+              </label>
+              <select
+                id="configDestination"
+                class="w-full px-4 py-3.5 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]"
+              >
+                <option value="À définir avec mon conseiller">Je souhaite être inspiré(e) par un conseiller</option>
+                <option value="Côte Amalfitaine &amp; Capri Confidentiel">Côte Amalfitaine &amp; Capri Confidentiel (Italie)</option>
+                <option value="Kyoto Éternel &amp; Ryokans Secrets">Kyoto Éternel &amp; Ryokans Secrets (Japon)</option>
+                <option value="Dunes Rouges du Namib &amp; Sossusvlei">Dunes Rouges du Namib &amp; Sossusvlei (Namibie)</option>
+                <option value="Torres del Paine &amp; Glaciers Australs">Torres del Paine &amp; Glaciers Australs (Patagonie)</option>
+                <option value="Atolls Secrets de Bora Bora &amp; Tahaa">Atolls Secrets de Bora Bora &amp; Tahaa (Polynésie)</option>
+                <option value="Fjords des Lofoten &amp; Lumière Boréale">Fjords des Lofoten &amp; Lumière Boréale (Norvège)</option>
+                <option value="Autre destination sur-mesure">Autre horizon confidentiel (préciser à l'étape 3)</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-xs uppercase tracking-[0.15em] font-semibold text-[#181A1B] mb-3">
+                Quel esprit souhaitez-vous insuffler à ce voyage ?
+              </span>
+              <div id="styleChoiceGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" data-style-val="Sanctuaire &amp; Détente" class="style-choice is-selected p-4 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-xl">Sanctuaire &amp; Détente</span>
+                  <span class="choice-sub block text-xs mt-0.5">Villas privées, spas holistiques &amp; lenteur</span>
+                </button>
+                <button type="button" data-style-val="Expédition Privée" class="style-choice p-4 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-xl">Expédition Privée</span>
+                  <span class="choice-sub block text-xs mt-0.5">Nature sauvage, hélicoptère &amp; guides experts</span>
+                </button>
+                <button type="button" data-style-val="Culture &amp; Patrimoine" class="style-choice p-4 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-xl">Culture &amp; Patrimoine</span>
+                  <span class="choice-sub block text-xs mt-0.5">Visites hors-ouverture, art &amp; gastronomie</span>
+                </button>
+                <button type="button" data-style-val="Yachting &amp; Archipels" class="style-choice p-4 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-xl">Yachting &amp; Archipels</span>
+                  <span class="choice-sub block text-xs mt-0.5">Croisière privée d’île en crique secrète</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 flex justify-end">
+              <button type="button" data-next-step="2" class="px-7 py-3.5 rounded-full bg-[#1B3B4B] hover:bg-[#B08D57] text-white text-xs uppercase tracking-[0.16em] font-medium transition cursor-pointer">
+                Continuer vers le Rythme →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: RYTHME & CONFORT -->
+          <div id="atelierStep2" class="hidden space-y-7">
+            <!-- Duration Range -->
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <label for="configNights" class="text-xs uppercase tracking-[0.15em] font-semibold text-[#181A1B]">
+                  Durée idéale du séjour
+                </label>
+                <span id="nightsValueDisplay" class="font-coords text-sm font-medium text-[#1B3B4B]">10 nuits (11 jours)</span>
+              </div>
+              <input id="configNights" type="range" min="5" max="24" value="10" class="luxury-range" />
+              <div class="flex justify-between text-[11px] font-coords text-[#5C5852] mt-2">
+                <span>5 nuits</span>
+                <span>12 nuits</span>
+                <span>24 nuits</span>
+              </div>
+            </div>
+
+            <!-- Guests & Month -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <span class="block text-xs uppercase tracking-[0.15em] font-semibold text-[#181A1B] mb-2.5">
+                  Nombre de voyageurs
+                </span>
+                <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-black/12">
+                  <button type="button" id="decGuestsBtn" class="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center hover:border-[#B08D57] cursor-pointer" aria-label="Retirer un voyageur">−</button>
+                  <span id="guestsCountDisplay" class="font-coords text-sm font-medium text-[#181A1B]">2 voyageurs</span>
+                  <button type="button" id="incGuestsBtn" class="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center hover:border-[#B08D57] cursor-pointer" aria-label="Ajouter un voyageur">+</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="configMonth" class="block text-xs uppercase tracking-[0.15em] font-semibold text-[#181A1B] mb-2.5">
+                  Saison envisagée
+                </label>
+                <select id="configMonth" class="w-full px-4 py-3.5 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]">
+                  <option value="Printemps 2026">Printemps 2026</option>
+                  <option value="Été 2026">Été 2026</option>
+                  <option value="Automne 2026" selected>Automne 2026</option>
+                  <option value="Hiver 2026 – 2027">Hiver 2026 – 2027</option>
+                  <option value="Dates flexibles">Dates flexibles</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Comfort Tier -->
+            <div>
+              <span class="block text-xs uppercase tracking-[0.15em] font-semibold text-[#181A1B] mb-3">
+                Signature d’hébergement &amp; mobilité
+              </span>
+              <div id="tierChoiceGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-tier="Boutique &amp; Charme" data-rate="680" class="tier-choice p-3.5 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-lg">Boutique &amp; Charme</span>
+                  <span class="choice-sub block font-coords text-[11px] mt-1">Maisons confidentielles</span>
+                </button>
+                <button type="button" data-tier="Palaces &amp; Lodges Privés" data-rate="920" class="tier-choice is-selected p-3.5 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-lg">Palaces &amp; Lodges</span>
+                  <span class="choice-sub block font-coords text-[11px] mt-1">Suites &amp; villas avec piscine</span>
+                </button>
+                <button type="button" data-tier="Privatisation &amp; Aviation" data-rate="1550" class="tier-choice p-3.5 rounded-xl text-left cursor-pointer">
+                  <span class="block font-editorial text-lg">Privatisation Absolue</span>
+                  <span class="choice-sub block font-coords text-[11px] mt-1">Domaines entiers &amp; vols privés</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between">
+              <button type="button" data-prev-step="1" class="text-xs uppercase tracking-[0.15em] text-[#5C5852] hover:text-[#181A1B] cursor-pointer">
+                ← Étape précédente
+              </button>
+              <button type="button" data-next-step="3" class="px-7 py-3.5 rounded-full bg-[#1B3B4B] hover:bg-[#B08D57] text-white text-xs uppercase tracking-[0.16em] font-medium transition cursor-pointer">
+                Coordonnées &amp; Entretien →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: RENDEZ-VOUS PRIVÉ -->
+          <div id="atelierStep3" class="hidden space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs uppercase tracking-[0.14em] font-semibold text-[#181A1B] mb-2">
+                  Nom &amp; Prénom *
+                </label>
+                <input
+                  id="clientName"
+                  type="text"
+                  required
+                  placeholder="Ex. Camille de Saint-Clair"
+                  class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]"
+                />
+              </div>
+              <div>
+                <label for="clientEmail" class="block text-xs uppercase tracking-[0.14em] font-semibold text-[#181A1B] mb-2">
+                  Adresse Courriel *
+                </label>
+                <input
+                  id="clientEmail"
+                  type="email"
+                  required
+                  placeholder="camille@domaine.fr"
+                  class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientPhone" class="block text-xs uppercase tracking-[0.14em] font-semibold text-[#181A1B] mb-2">
+                  Ligne Téléphonique
+                </label>
+                <input
+                  id="clientPhone"
+                  type="tel"
+                  placeholder="+33 6 00 00 00 00"
+                  class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]"
+                />
+              </div>
+              <div>
+                <label for="clientMeetingMode" class="block text-xs uppercase tracking-[0.14em] font-semibold text-[#181A1B] mb-2">
+                  Format d’échange privilégié
+                </label>
+                <select id="clientMeetingMode" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]">
+                  <option value="Entretien téléphonique privé">Entretien téléphonique privé</option>
+                  <option value="Salon Privé Place Vendôme (Paris)">Rendez-vous au Salon Place Vendôme (Paris)</option>
+                  <option value="Salon Privé Rue du Rhône (Genève)">Rendez-vous au Salon Rue du Rhône (Genève)</option>
+                  <option value="Visioconférence confidentielle">Visioconférence confidentielle</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="clientNotes" class="block text-xs uppercase tracking-[0.14em] font-semibold text-[#181A1B] mb-2">
+                Souhaits particuliers, célébration ou passions
+              </label>
+              <textarea
+                id="clientNotes"
+                rows="3"
+                placeholder="Anniversaire de mariage, passion pour l'architecture contemporaine, plongée privée, restrictions alimentaires..."
+                class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-black/12 text-sm text-[#181A1B] focus:outline-none focus:border-[#B08D57]"
+              ></textarea>
+            </div>
+
+            <p id="atelierFormError" class="hidden text-xs text-[#9E3A34] font-medium">
+              Veuillez renseigner votre nom et une adresse courriel valide afin que notre conseiller puisse vous répondre.
+            </p>
+
+            <div class="pt-3 flex items-center justify-between gap-4">
+              <button type="button" data-prev-step="2" class="text-xs uppercase tracking-[0.15em] text-[#5C5852] hover:text-[#181A1B] cursor-pointer">
+                ← Retour
+              </button>
+              <button
+                type="submit"
+                class="px-8 py-4 rounded-full bg-[#B08D57] hover:bg-[#967542] text-white text-xs uppercase tracking-[0.16em] font-semibold transition shadow-md cursor-pointer"
+              >
+                Transmettre mon Esquisse Privée
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Confirmation View (Hidden until submission) -->
+        <div id="atelierConfirmation" class="hidden py-6 text-center space-y-5">
+          <div class="w-14 h-14 rounded-full bg-[#2E5A44]/12 text-[#2E5A44] mx-auto flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <span class="eyebrow text-[#2E5A44] block">Dossier Confidentiel Enregistré</span>
+          <h3 class="font-editorial text-3xl md:text-4xl text-[#181A1B]">
+            Merci, <span id="confirmClientName" class="italic text-[#1B3B4B]">cher hôte</span>.
+          </h3>
+          <p class="text-sm text-[#5C5852] max-w-md mx-auto leading-relaxed">
+            Votre demande sur-mesure porte la référence <strong id="confirmRefCode" class="font-coords text-[#181A1B]">MH-2026-4810</strong>. Notre directeur de collection prendra attache avec vous sous 24 heures ouvrées.
+          </p>
+          <div id="confirmRecapBox" class="text-left max-w-md mx-auto p-4 rounded-xl bg-[#FAF8F5] border border-black/10 text-xs space-y-1.5 text-[#5C5852]">
+          </div>
+          <button id="newEsquisseBtn" type="button" class="mt-4 px-6 py-2.5 rounded-full border border-black/15 text-xs uppercase tracking-[0.14em] text-[#181A1B] hover:border-[#B08D57] cursor-pointer">
+            Créer une nouvelle esquisse
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARCHITECTURAL DARK FOOTER
+  ========================================================== -->
+  <footer class="bg-[#12191D] text-[#FAF8F5] pt-20 pb-12 border-t border-white/10">
+    <div class="max-w-[1380px] mx-auto px-6 md:px-12 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/12">
+        <!-- Column 1: Maison Ethos -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full border border-[#B08D57]/70 flex items-center justify-center text-[#B08D57]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+              </svg>
+            </span>
+            <span class="font-editorial text-2xl tracking-[0.14em] uppercase">Maison Horizon</span>
+          </div>
+          <p class="text-sm text-white/65 leading-relaxed max-w-sm font-light">
+            Maison indépendante de haute voyagerie. Depuis 2011, nous composons des voyages cousus main pour les esthètes en quête d’authenticité, de silence et d’exception.
+          </p>
+          <div class="pt-2 font-coords text-xs text-[#E4D5B7]">
+            Immatriculation Atout France : IM075110042 · Garantie APST
+          </div>
+        </div>
+
+        <!-- Column 2: Collections -->
+        <div class="lg:col-span-2 space-y-3">
+          <p class="eyebrow text-[#B08D57]">Collections</p>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#destinations" data-footer-filter="mediterranee" class="footer-filter-link hover:text-white transition">Méditerranée Secrète</a></li>
+            <li><a href="#destinations" data-footer-filter="asie" class="footer-filter-link hover:text-white transition">Asie Éternelle</a></li>
+            <li><a href="#destinations" data-footer-filter="deserts" class="footer-filter-link hover:text-white transition">Déserts &amp; Safaris</a></li>
+            <li><a href="#destinations" data-footer-filter="polaires" class="footer-filter-link hover:text-white transition">Terres Australes</a></li>
+            <li><a href="#destinations" data-footer-filter="iles" class="footer-filter-link hover:text-white transition">Îles &amp; Yachting</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Nos Salons Privés -->
+        <div class="lg:col-span-3 space-y-3">
+          <p class="eyebrow text-[#B08D57]">Salons Privés (Sur Rendez-Vous)</p>
+          <div class="text-sm text-white/75 space-y-3">
+            <div>
+              <p class="font-medium text-white">Paris · Place Vendôme</p>
+              <p class="text-xs text-white/60">24 Place Vendôme, 75001 Paris</p>
+              <p class="font-coords text-xs text-[#E4D5B7] mt-0.5">+33 (0)1 86 95 40 12</p>
+            </div>
+            <div>
+              <p class="font-medium text-white">Genève · Rue du Rhône</p>
+              <p class="text-xs text-white/60">Rue du Rhône 42, 1204 Genève</p>
+              <p class="font-coords text-xs text-[#E4D5B7] mt-0.5">+41 22 819 04 50</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 4: La Lettre Confidentielle -->
+        <div class="lg:col-span-3 space-y-4">
+          <p class="eyebrow text-[#B08D57]">La Lettre Confidentielle</p>
+          <p class="text-xs text-white/65 leading-relaxed">
+            Recevez quatre fois par an nos ouvertures d’adresses secrètes et carnets d’éclaireurs. Aucune sollicitation superflue.
+          </p>
+          <form id="newsletterForm" class="flex flex-col gap-2.5">
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              placeholder="Votre adresse courriel"
+              class="px-4 py-3 rounded-xl bg-white/6 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#B08D57]"
+            />
+            <button type="submit" class="py-3 px-5 rounded-xl bg-[#B08D57] hover:bg-[#967542] text-[#12191D] font-semibold text-xs uppercase tracking-[0.15em] transition cursor-pointer">
+              S’inscrire à la Lettre
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs text-[#8CD1A8] font-medium">
+            Bienvenue dans le cercle Maison Horizon.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+        <p>© 2026 Maison Horizon SAS. Tous droits réservés.</p>
+        <div class="flex items-center gap-6">
+          <a href="#savoir-faire" class="hover:text-white/80 transition">Charte de Confidentialité</a>
+          <a href="#atelier" class="hover:text-white/80 transition">Conditions Particulières</a>
+          <a href="#journal" class="hover:text-white/80 transition">Presse &amp; Éditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: DESTINATION ITINERARY DETAIL ("CARNET D'ITINÉRAIRE")
+  ========================================================== -->
+  <div id="destinationModal" class="modal-backdrop fixed inset-0 z-50 bg-[#12191D]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-[#FAF8F5] text-[#181A1B] w-full max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Top Hero Banner inside Modal -->
+      <div class="relative h-64 sm:h-80 shrink-0 bg-[#12191D]">
+        <img id="modalDestImg" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#12191D]/90 via-[#12191D]/25 to-black/30"></div>
+
+        <button
+          id="closeDestModalBtn"
+          type="button"
+          class="absolute top-5 right-5 w-10 h-10 rounded-full bg-black/45 backdrop-blur-md border border-white/25 text-white flex items-center justify-center hover:bg-[#B08D57] transition cursor-pointer"
+          aria-label="Fermer la fenêtre"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="absolute bottom-6 left-6 right-6 text-[#FAF8F5]">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span id="modalDestRegion" class="eyebrow text-[#E4D5B7]"></span>
+            <span class="text-white/40">·</span>
+            <span id="modalDestCoords" class="font-coords text-xs text-white/80"></span>
+          </div>
+          <h3 id="modalDestTitle" class="font-editorial text-3xl sm:text-4xl leading-tight"></h3>
+        </div>
+      </div>
+
+      <!-- Scrollable Modal Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-8">
+        <!-- Key Specs Strip -->
+        <div class="grid grid-cols-3 gap-4 p-4 rounded-xl bg-[#F3EFEA] border border-black/8">
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.16em] text-[#5C5852]">Durée conseillée</span>
+            <span id="modalDestDuration" class="font-coords text-sm font-medium text-[#181A1B] mt-0.5 block"></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.16em] text-[#5C5852]">Meilleure saison</span>
+            <span id="modalDestSeason" class="text-sm font-medium text-[#181A1B] mt-0.5 block"></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.16em] text-[#5C5852]">Tarif indicatif</span>
+            <span id="modalDestPrice" class="font-coords text-sm font-medium text-[#1B3B4B] mt-0.5 block"></span>
+          </div>
+        </div>
+
+        <p id="modalDestDesc" class="text-sm sm:text-base text-[#5C5852] leading-relaxed"></p>
+
+        <!-- Day by Day Stages -->
+        <div>
+          <h4 class="eyebrow text-[#1B3B4B] mb-4">Temps Forts du Carnet</h4>
+          <div id="modalDestDays" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Exclusive Maison Signatures -->
+        <div class="p-5 rounded-xl bg-[#12191D] text-[#FAF8F5]">
+          <span class="eyebrow text-[#B08D57] block mb-2">Signatures Incluses</span>
+          <ul id="modalDestPerks" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/85">
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Sticky Action Footer -->
+      <div class="p-5 sm:px-8 border-t border-black/10 bg-[#FAF8F5] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button
+          id="modalToggleWishlistBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-black/15 text-xs uppercase tracking-[0.14em] font-medium text-[#181A1B] hover:border-[#B08D57] transition cursor-pointer"
+        >
+          <span> Sauvegarder au Carnet</span>
+        </button>
+
+        <button
+          id="modalCustomizeBtn"
+          type="button"
+          class="px-7 py-3.5 rounded-full bg-[#1B3B4B] hover:bg-[#B08D57] text-white text-xs uppercase tracking-[0.15em] font-medium transition cursor-pointer"
+        >
+          Personnaliser cet Itinéraire →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: JOURNAL ARTICLE READER
+  ========================================================== -->
+  <div id="articleModal" class="modal-backdrop fixed inset-0 z-50 bg-[#12191D]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" aria-hidden="true">
+    <div class="modal-panel bg-[#FAF8F5] text-[#181A1B] w-full max-w-2xl max-h-[88vh] rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-6 sm:px-8 border-b border-black/10 flex items-center justify-between">
+        <span id="articleModalTag" class="eyebrow text-[#B08D57]">Le Journal · Maison Horizon</span>
+        <button id="closeArticleModalBtn" type="button" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center hover:border-[#B08D57] cursor-pointer" aria-label="Fermer l'article">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <h3 id="articleModalTitle" class="font-editorial text-3xl sm:text-4xl text-[#181A1B] leading-tight"></h3>
+        <p id="articleModalByline" class="font-coords text-xs text-[#5C5852]"></p>
+        <img id="articleModalImg" src="" alt="" class="w-full h-60 object-cover rounded-xl" />
+        <div id="articleModalBody" class="space-y-4 text-sm sm:text-base text-[#5C5852] leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRAWER: CARNET DE SOUHAITS (WISHLIST)
+  ========================================================== -->
+  <div id="wishlistDrawer" class="modal-backdrop fixed inset-0 z-50 bg-[#12191D]/70 backdrop-blur-sm" aria-hidden="true">
+    <div class="drawer-panel ml-auto w-full max-w-md h-full bg-[#FAF8F5] text-[#181A1B] p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+      <div class="flex items-center justify-between pb-5 border-b border-black/10">
+        <div>
+          <span class="eyebrow text-[#B08D57] block">Sélection Personnelle</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl text-[#181A1B]">Mon Carnet de Souhaits</h3>
+        </div>
+        <button id="closeWishlistBtn" type="button" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center hover:border-[#B08D57] cursor-pointer" aria-label="Fermer le carnet">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="wishlistItemsContainer" class="my-6 flex-1 overflow-y-auto space-y-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <div class="pt-5 border-t border-black/10 space-y-3">
+        <a
+          href="#atelier"
+          id="wishlistToAtelierBtn"
+          class="w-full py-3.5 px-6 rounded-full bg-[#1B3B4B] hover:bg-[#B08D57] text-white text-xs uppercase tracking-[0.15em] font-medium transition flex items-center justify-center gap-2"
+        >
+          <span>Confier ma sélection à l’Atelier</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PURE VANILLA JAVASCRIPT APPLICATION LOGIC
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. CURATED DATA: DESTINATIONS, SIGNATURE VOYAGES, ARTICLES
+      ---------------------------------------------------------- */
+      const DESTINATIONS = [
+        {
+          id: 'amalfi-capri',
+          title: 'Côte Amalfitaine & Capri Confidentiel',
+          country: 'Italie',
+          regionKey: 'mediterranee',
+          regionLabel: 'Méditerranée',
+          styleKey: 'sanctuaire',
+          seasonKey: 'Printemps – Été',
+          seasonLabel: 'Mai à Octobre',
+          durationDays: 8,
+          durationLabel: '8 Jours / 7 Nuits',
+          price: 6900,
+          coords: '40°38\'N · 14°36\'E',
+          image: 'https://images.pexels.com/photos/18771878/pexels-photo-18771878.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          description: 'Une lecture intime de la péninsule sorrentine, entre monastères du XVIIe siècle perchés au-dessus des citronniers de Ravello et navigation privée vers les criques secrètes de Capri lorsque les derniers bateaux ont quitté l’île.',
+          days: [
+            { day: 'Jours 1 – 3', title: 'Ravello & Jardins Suspendus', detail: 'Installation dans un palais historique surplombant la mer Tyrrhénienne. Ouverture privée des jardins de la Villa Cimbrone au lever du jour.' },
+            { day: 'Jours 4 – 5', title: 'Traversée en Gozzo Classique', detail: 'Navigation privée le long de Positano et Praiano, déjeuner chez un pêcheur dans la baie cachée de Nerano.' },
+            { day: 'Jours 6 – 8', title: 'Anacapri & Grottes Marines', detail: 'Séjour dans une demeure immaculée sur les hauteurs d’Anacapri et dîner étoilé face aux Faraglioni.' }
+          ],
+          perks: [
+            'Yacht traditionnel Riva ou Gozzo avec capitaine privé',
+            'Accès matinal privé aux jardins historiques de Ravello',
+            'Transferts côtiers en voiture de collection ou hélicoptère',
+            'Conciergerie gastronomique réservée en exclusivité'
+          ]
+        },
+        {
+          id: 'kyoto-ryokans',
+          title: 'Kyoto Éternel & Ryokans Secrets',
+          country: 'Japon',
+          regionKey: 'asie',
+          regionLabel: 'Asie',
+          styleKey: 'culture',
+          seasonKey: 'Automne Doré',
+          seasonLabel: 'Mars–Mai & Oct.–Nov.',
+          durationDays: 12,
+          durationLabel: '12 Jours / 11 Nuits',
+          price: 9400,
+          coords: '35°00\'N · 135°46\'E',
+          image: 'https://images.pexels.com/photos/30094291/pexels-photo-30094291.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          description: 'Plongez dans le Japon silencieux des maîtres laqueurs, des jardins secs zen et des auberges thermales centenaires nichées dans les vallées brumeuses d’Arashiyama et de Hakone.',
+          days: [
+            { day: 'Jours 1 – 4', title: 'Kyoto Confidentiel', detail: 'Séjour en machiya restaurée. Audience privée dans un pavillon de thé et rencontre avec un maître jardinier impérial.' },
+            { day: 'Jours 5 – 8', title: 'Île d’Art de Naoshima & Kurashiki', detail: 'Visite nocturne privée des musées dessinés par Tadao Ando face à la mer Intérieure de Seto.' },
+            { day: 'Jours 9 – 12', title: 'Onsen Privé dans les Alpes Japonaises', detail: 'Retraite en ryokan de 7 suites avec bain thermal de cyprès hinoki et dîners kaiseki.' }
+          ],
+          perks: [
+            'Interprète culturel francophone passionné d’art japonais',
+            'Ouverture hors-public d’un temple zen millénaire',
+            'Voyages en classe affaires Green Car à bord du Shinkansen',
+            'Initiation privée à l’art du Kintsugi en atelier'
+          ]
+        },
+        {
+          id: 'namib-sossusvlei',
+          title: 'Dunes Rouges du Namib & Sossusvlei',
+          country: 'Namibie',
+          regionKey: 'deserts',
+          regionLabel: 'Déserts & Safaris',
+          styleKey: 'expedition',
+          seasonKey: 'Printemps – Été',
+          seasonLabel: 'Avril à Novembre',
+          durationDays: 10,
+          durationLabel: '10 Jours / 9 Nuits',
+          price: 8200,
+          coords: '24°44\'S · 15°17\'E',
+          image: 'https://images.pexels.com/photos/35654413/pexels-photo-35654413.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          description: 'Une odyssée aérienne en avion-taxi privé au-dessus des plus hautes dunes du monde, de la mystérieuse Côte des Squelettes aux réserves de faune sauvage du Damaraland.',
+          days: [
+            { day: 'Jours 1 – 3', title: 'Réserve Privée de NamibRand', detail: 'Lodge d’architecte ouvert sur l’immensité ocre et observation astronomique dans l’une des réserves de ciel étoilé les plus pures du globe.' },
+            { day: 'Jours 4 – 6', title: 'Survol de la Côte des Squelettes', detail: 'Vol privé à basse altitude au-dessus des épaves mythiques et des colonies d’otaries où les dunes plongent dans l’Atlantique.' },
+            { day: 'Jours 7 – 10', title: 'Terres Sauvages du Damaraland', detail: 'Pistage à pied des éléphants du désert avec les gardiens locaux et bivouac de haute élégance.' }
+          ],
+          perks: [
+            'Transferts inter-lodges en Cessna Grand Caravan privé',
+            'Lit d’étoiles privé sur le toit de votre suite dans le désert',
+            'Pisteur naturaliste dédié pour vos safaris sur-mesure',
+            'Survol en montgolfière au lever du soleil sur Sossusvlei'
+          ]
+        },
+        {
+          id: 'patagonie-australe',
+          title: 'Torres del Paine & Glaciers Australs',
+          country: 'Chili & Argentine',
+          regionKey: 'polaires',
+          regionLabel: 'Polaires & Australs',
+          styleKey: 'expedition',
+          seasonKey: 'Hiver Austral',
+          seasonLabel: 'Octobre à Avril',
+          durationDays: 13,
+          durationLabel: '13 Jours / 12 Nuits',
+          price: 10800,
+          coords: '50°56\'S · 73°24\'O',
+          image: 'https://images.pexels.com/photos/5957366/pexels-photo-5957366.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          description: 'Aux confins du continent sud-américain, là où les cathédrales de granit tutoient les champs de glace millénaires, séjournez dans des estancias historiques et éco-lodges panoramiques.',
+          days: [
+            { day: 'Jours 1 – 4', title: 'Estancia Secrète en Steppe Patagonienne', detail: 'Chevauchées avec les gauchos à travers les vallées vierges et dîners au feu de bois face à la cordillère.' },
+            { day: 'Jours 5 – 9', title: 'Sanctuaire de Torres del Paine', detail: 'Lodge posé face au lac Sarmiento, randonnées glaciaires privées et observation des pumas à l’aube.' },
+            { day: 'Jours 10 – 13', title: 'El Calafate & Fjords de Glace', detail: 'Navigation privée au pied des parois bleutées du glacier Spegazzini loin des bateaux collectifs.' }
+          ],
+          perks: [
+            'Guide de haute montagne et glaciologue privé',
+            'Navigation exclusive dans les fjords du Parc Los Glaciares',
+            'Séjour tout inclus dans des lodges d’architecture durable',
+            'Passage de frontière privé sans attente à travers la pampa'
+          ]
+        },
+        {
+          id: 'bora-tahaa',
+          title: 'Atolls Secrets de Bora Bora & Tahaa',
+          country: 'Polynésie Française',
+          regionKey: 'iles',
+          regionLabel: 'Îles Privées',
+          styleKey: 'sanctuaire',
+          seasonKey: 'Printemps – Été',
+          seasonLabel: 'Mai à Novembre',
+          durationDays: 11,
+          durationLabel: '11 Jours / 10 Nuits',
+          price: 12500,
+          coords: '16°30\'S · 151°44\'O',
+          image: 'https://images.pexels.com/photos/34095821/pexels-photo-34095821.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          description: 'L’alliance rêvée entre l’île vanille de Tahaa en catamaran privé et un motu confidentiel face au mont Otemanu, rythmé par les jardins de corail et la douceur polynésienne.',
+          days: [
+            { day: 'Jours 1 – 4', title: 'L’Île Vanille de Tahaa', detail: 'Villa sur pilotis orientée couchant, visite d’une plantation familiale de vanille noire et jardin de corail.' },
+            { day: 'Jours 5 – 7', title: 'Croisière Privée sous Voiles', detail: 'Trois jours en catamaran avec chef privé vers des mouillages déserts accessibles uniquement par la mer.' },
+            { day: 'Jours 8 – 11', title: 'Motu Privé à Bora Bora', detail: 'Résidence de plage avec piscine privée, plongée avec un biologiste marin et dîner aux flambeaux sur un banc de sable.' }
+          ],
+          perks: [
+            'Transferts inter-îles en hélicoptère ou yacht privé',
+            'Catamaran de 60 pieds privatisé avec capitaine et chef',
+            'Rencontre privée avec un biologiste spécialiste des raies manta',
+            'Accueil VIP dès la passerelle à Tahiti-Faa’a'
+          ]
+        },
+        {
+          id: 'lofoten-boreal',
+          title: 'Fjords des Lofoten & Lumière Boréale',
+          country: 'Norvège',
+          regionKey: 'polaires',
+          regionLabel: 'Polaires & Australs',
+          styleKey: 'expedition',
+          seasonKey: 'Hiver Austral',
+          seasonLabel: 'Septembre à Mars',
+          durationDays: 7,
+          durationLabel: '7 Jours / 6 Nuits',
+          price: 7600,
+          coords: '68°12\'N · 13°53\'E',
+          image: 'https://images.pexels.com/photos/3011830/pexels-photo-3011830.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          description: 'Au-delà du cercle polaire arctique, là où les pics granitiques jaillissent des eaux sombres de la mer de Norvège, vivez la magie des aurores boréales depuis votre cabane d’architecte.',
+          days: [
+            { day: 'Jours 1 – 3', title: 'Archipel Sauvage des Lofoten', detail: 'Installation dans un rorbu contemporain sur pilotis. Navigation silencieuse en bateau hybride dans le Trollfjord.' },
+            { day: 'Jours 4 – 5', title: 'Île Secrète de Manshausen', detail: 'Cabine vitrée suspendue au-dessus des flots, sauna nordique et dégustation de crabe royal pêché du jour.' },
+            { day: 'Jours 6 – 7', title: 'Veillée sous les Aurores Boréales', detail: 'Expédition photographique nocturne avec un astrophysicien chasseur d’aurores.' }
+          ],
+          perks: [
+            'Cabanes d’architecte vitrées face à la mer de Norvège',
+            'Navigation privée silencieuse au cœur des fjords étroits',
+            'Chef nordique privé valorisant les produits arctiques',
+            'Équipement grand froid complet livré directement en suite'
+          ]
+        }
+      ];
+
+      const SIGNATURE_VOYAGES = {
+        japon: {
+          title: 'La Grande Traversée Nippone : De Tokyo aux Sanctuaires de la Mer Intérieure',
+          routeCode: 'ITINÉRAIRE RÉF. MH-JP01',
+          price: 'À partir de 11 800 € / pers.',
+          badge: '14 Jours · Automne & Printemps',
+          coords: '35°00\'42"N · 135°46\'05"E',
+          destSelectValue: 'Kyoto Éternel & Ryokans Secrets',
+          image: 'https://images.pexels.com/photos/16007581/pexels-photo-16007581.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          privilege: '« Méditation privée à l’aube avec le maître d’un sous-temple de Daitoku-ji strictement fermé au public. »',
+          intro: 'Un dialogue subtil entre avant-garde architecturale, jardins de mousse centenaires et hospitalité omotenashi dans les ryokans les plus confidentiels de l’archipel.',
+          steps: [
+            { num: 'Étape 01 · Jours 1–3', place: 'Tokyo, Quartiers Confidentiels d’Aoyama & Yanaka', desc: 'Suite panoramique face aux jardins impériaux, visite privée d’une galerie de céramique contemporaine et comptoir sushi confidentiel de 6 couverts.', img: 'https://images.pexels.com/photos/30950559/pexels-photo-30950559.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' },
+            { num: 'Étape 02 · Jours 4–7', place: 'Hakone & Vallée Thermale Secrète', desc: 'Retraite en pavillon de cèdre avec source volcanique privée face au Mont Fuji et traversée matinale du lac Ashi.', img: 'https://images.pexels.com/photos/35066432/pexels-photo-35066432.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' },
+            { num: 'Étape 03 · Jours 8–11', place: 'Kyoto, Jardins de Mousse & Pavillons de Thé', desc: 'Quatre nuits au bord de la rivière Katsura, cérémonie du thé privée et promenade crépusculaire à Gion avec un historien.', img: 'https://images.pexels.com/photos/16007581/pexels-photo-16007581.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' },
+            { num: 'Étape 04 · Jours 12–14', place: 'Naoshima, L’Archipel des Musées en Mer Intérieure', desc: 'Arrivée en yacht privé, contemplation nocturne des œuvres de Monet et James Turrell loin des visiteurs de journée.', img: 'https://images.pexels.com/photos/31167930/pexels-photo-31167930.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' }
+          ]
+        },
+        patagonie: {
+          title: 'L’Odyssée Australe : Des Glaciers d’Argentine aux Cathédrales du Chili',
+          routeCode: 'ITINÉRAIRE RÉF. MH-PA02',
+          price: 'À partir de 12 400 € / pers.',
+          badge: '13 Jours · Novembre à Mars',
+          coords: '50°56\'32"S · 73°24\'18"O',
+          destSelectValue: 'Torres del Paine & Glaciers Australs',
+          image: 'https://images.pexels.com/photos/37434198/pexels-photo-37434198.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+          privilege: '« Survol privé en hélicoptère des champs de glace continentaux suivi d’un déjeuner face à un fjord vierge. »',
+          intro: 'Une traversée magistrale des grands espaces du bout du monde, conçue pour les amoureux d’horizons indomptés sans jamais renoncer à la chaleur d’un grand feu de cheminée et d’une cave d’exception.',
+          steps: [
+            { num: 'Étape 01 · Jours 1–3', place: 'El Chaltén & Massif du Fitz Roy', desc: 'Éco-lodge privé niché dans une vallée de lengas, randonnées sur-mesure avec un guide alpiniste vers la Laguna Capri.', img: 'https://images.pexels.com/photos/21822256/pexels-photo-21822256.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+            { num: 'Étape 02 · Jours 4–7', place: 'Estancia Privée & Glaciers Turquoises', desc: 'Navigation sur yacht privé au plus près du glacier Upsala et chevauchée au couchant dans la steppe dorée.', img: 'https://images.pexels.com/photos/5957366/pexels-photo-5957366.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' },
+            { num: 'Étape 03 · Jours 8–13', place: 'Réserve de Torres del Paine, Chili', desc: 'Villa panoramique avec spa nordique face aux cornes granitiques du Paine et pistage photographique de la faune australe.', img: 'https://images.pexels.com/photos/37434198/pexels-photo-37434198.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200' }
+          ]
+        },
+        sahara: {
+          title: 'Sous les Étoiles du Désert : De l’Atlas aux Grandes Dunes Dorées',
+          routeCode: 'ITINÉRAIRE RÉF. MH-DS03',
+          price: 'À partir de 7 900 € / pers.',
+          badge: '9 Jours · Octobre à Avril',
+          coords: '31°05\'52"N · 04°00\'40"O',
+          destSelectValue: 'Dunes Rouges du Namib & Sossusvlei',
+          image: 'https://images.pexels.com/photos/998634/pexels-photo-998634.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          privilege: '« Campement nomade éphémère de haute toile blanche dressé exclusivement pour vous au milieu d’un erg vierge. »',
+          intro: 'Des jardins secrets de la médina aux vallées d’amandiers du Haut Atlas, jusqu’au silence absolu des grandes dunes accessibles uniquement en 4x4 privé et dromadaires.',
+          steps: [
+            { num: 'Étape 01 · Jours 1–3', place: 'Palais Confidentiel & Jardins Secrets', desc: 'Privatisation d’un riad historique entouré d’orangers, visite privée d’une fondation d’architecture et table cachée.', img: 'https://images.pexels.com/photos/2867771/pexels-photo-2867771.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' },
+            { num: 'Étape 02 · Jours 4–6', place: 'Kasbah de Terre Pisée dans la Vallée de Skoura', desc: 'Séjour au cœur d’une palmeraie millénaire, rencontre avec les artisans tisserands et déjeuner dans un verger d’altitude.', img: 'https://images.pexels.com/photos/35654413/pexels-photo-35654413.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' },
+            { num: 'Étape 03 · Jours 7–9', place: 'Grand Erg & Bivouac Éphémère Privé', desc: 'Dîner aux chandelles sur la crête des dunes, concert acoustique privé autour du feu et observation céleste au télescope.', img: 'https://images.pexels.com/photos/998634/pexels-photo-998634.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800' }
+          ]
+        }
+      };
+
+      const TESTIMONIALS = [
+        {
+          quote: '« Nous pensions connaître l’Italie ; Maison Horizon nous a offert une Côte Amalfitaine secrète, en voilier privé et jardins suspendus, loin de toute agitation. Une parenthèse d’une grâce absolue. »',
+          author: 'Éléonore & Marc de V. · Genève',
+          trip: 'Odyssée Amalfi & Capri Confidentiel · Septembre 2025'
+        },
+        {
+          quote: '« L’ouverture matinale du temple à Kyoto rien que pour notre famille restera gravée à jamais. Chaque transfert, chaque ryokan semblait avoir été deviné avant même que nous n’en formulions le souhait. »',
+          author: 'Henri & Solène B. · Paris 7e',
+          trip: 'La Grande Traversée Nippone · Novembre 2025'
+        },
+        {
+          quote: '« Atterrir sur une piste isolée du Namib et découvrir notre bivouac dressé face aux dunes rouges dans un silence total… C’est cette maîtrise de l’invisible qui distingue véritablement Maison Horizon. »',
+          author: 'Claire-Marie D. · Bruxelles',
+          trip: 'Dunes Rouges & Côte des Squelettes · Août 2025'
+        }
+      ];
+
+      const ARTICLES = {
+        ryokan: {
+          tag: 'Art de Vivre · Carnet Nippon',
+          title: 'L’Éloge de la Pénombre : Cinq Ryokans Secrets dans les Montagnes de Kyoto',
+          byline: 'Par Hélène Vasseur, Directrice de la Collection Asie · Lecture 4 min',
+          image: 'https://images.pexels.com/photos/31167930/pexels-photo-31167930.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          paragraphs: [
+            'Il suffit de quitter l’ancienne capitale impériale durant quarante minutes vers les collines boisées du nord pour que le bruissement du monde moderne s’efface devant le murmure des cèdres Kitayama.',
+            'Dans ces auberges familiales transmises depuis parfois sept générations, le luxe ne s’affiche jamais par l’ostentation : il réside dans la courbure d’un bois poli par le temps, le parfum délicat du tatami neuf, et la vapeur minérale d’un bain extérieur hinoki donnant sur les érables rouges.',
+            'Pour nos voyageurs, nous réservons exclusivement des maisons de moins de huit pavillons, où le chef compose chaque soir un menu kaiseki dicté par la rosée du matin et la pêche des rivières voisines.'
+          ]
+        },
+        polynesie: {
+          tag: 'Navigation Privée · Pacifique Sud',
+          title: 'Polynésie Confidentielle : Dériver d’Atoll en Motu en Catamaran avec Équipage',
+          byline: 'Par Thibault de Kerillis, Architecte Maritime · Lecture 5 min',
+          image: 'https://images.pexels.com/photos/34010770/pexels-photo-34010770.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800',
+          paragraphs: [
+            'Découvrir la Polynésie par la mer transforme radicalement la perception des lagons. Là où le voyageur terrestre demeure attaché à un rivage unique, le voilier ouvre les passes coralliennes les plus préservées de Raiatea, Tahaa et Huahine.',
+            'À l’aube, votre capitaine jette l’ancre devant un motu inhabité. Tandis que le chef prépare un poisson cru au lait de coco fraîchement pressé, vous nagez seul au-dessus d’un jardin de corail multicolore.',
+            'En combinant quatre nuits sous voiles et cinq nuits dans une villa privée sur un îlot de Bora Bora, cet itinéraire offre l’équilibre parfait entre esprit d’exploration et sérénité absolue.'
+          ]
+        }
+      };
+
+      /* ---------------------------------------------------------
+         2. STATE MANAGEMENT
+      ---------------------------------------------------------- */
+      let activeCategory = 'all';
+      let activeStyleFilter = 'all';
+      let activeSeasonFilter = 'all';
+      let activeSort = 'featured';
+      let activeModalDestId = null;
+
+      let wishlist = [];
+      try {
+        const saved = localStorage.getItem('maison_horizon_wishlist');
+        if (saved) wishlist = JSON.parse(saved);
+      } catch (e) {
+        wishlist = [];
+      }
+
+      // Configurator State
+      const configState = {
+        step: 1,
+        destination: 'À définir avec mon conseiller',
+        style: 'Sanctuaire & Détente',
+        nights: 10,
+        guests: 2,
+        season: 'Automne 2026',
+        tier: 'Palaces & Lodges Privés',
+        nightlyRate: 920
+      };
+
+      function formatEuro(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+      }
+
+      function saveWishlist() {
+        try {
+          localStorage.setItem('maison_horizon_wishlist', JSON.stringify(wishlist));
+        } catch (e) {}
+        updateWishlistUI();
+      }
+
+      /* ---------------------------------------------------------
+         3. STICKY HEADER & SCROLL REVEAL
+      ---------------------------------------------------------- */
+      const siteHeader = document.getElementById('siteHeader');
+      function handleHeaderScroll() {
+        if (window.scrollY > 60) {
+          siteHeader.classList.add('is-scrolled');
+        } else {
+          siteHeader.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+      handleHeaderScroll();
+
+      // Scroll Reveal Observer
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      function observeReveals() {
+        document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+          revealObserver.observe(el);
+        });
+      }
+      observeReveals();
+
+      /* ---------------------------------------------------------
+         4. HERO AMBIENT SLIDESHOW
+      ---------------------------------------------------------- */
+      const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+      const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+      const heroLocationLabel = document.getElementById('heroLocationLabel');
+      const heroCoordsLabel = document.getElementById('heroCoordsLabel');
+      let currentSlideIdx = 0;
+
+      function setHeroSlide(index) {
+        currentSlideIdx = index;
+        heroSlides.forEach((slide, idx) => {
+          slide.classList.toggle('is-active', idx === index);
+        });
+        heroDots.forEach((dot, idx) => {
+          if (idx === index) {
+            dot.classList.add('w-8', 'bg-[#B08D57]');
+            dot.classList.remove('w-5', 'bg-white/35');
+          } else {
+            dot.classList.remove('w-8', 'bg-[#B08D57]');
+            dot.classList.add('w-5', 'bg-white/35');
+          }
+        });
+        const activeSlide = heroSlides[index];
+        if (activeSlide) {
+          heroLocationLabel.textContent = activeSlide.getAttribute('data-location');
+          heroCoordsLabel.textContent = activeSlide.getAttribute('data-coords');
+        }
+      }
+
+      heroDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = parseInt(dot.getAttribute('data-slide'), 10);
+          setHeroSlide(target);
+          resetHeroInterval();
+        });
+      });
+
+      let heroTimer = setInterval(() => {
+        setHeroSlide((currentSlideIdx + 1) % heroSlides.length);
+      }, 7000);
+
+      function resetHeroInterval() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          setHeroSlide((currentSlideIdx + 1) % heroSlides.length);
+        }, 7000);
+      }
+
+      /* ---------------------------------------------------------
+         5. DESTINATIONS GRID RENDERING, FILTERING & SORTING
+      ---------------------------------------------------------- */
+      const destinationsGrid = document.getElementById('destinationsGrid');
+      const emptyFilterState = document.getElementById('emptyFilterState');
+      const activeFilterCount = document.getElementById('activeFilterCount');
+
+      function renderDestinations() {
+        let filtered = DESTINATIONS.filter((d) => {
+          const matchCat = activeCategory === 'all' || d.regionKey === activeCategory;
+          const matchStyle = activeStyleFilter === 'all' || d.styleKey === activeStyleFilter;
+          const matchSeason = activeSeasonFilter === 'all' || d.seasonKey === activeSeasonFilter;
+          return matchCat && matchStyle && matchSeason;
+        });
+
+        if (activeSort === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (activeSort === 'price-desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (activeSort === 'duration-desc') {
+          filtered.sort((a, b) => b.durationDays - a.durationDays);
+        }
+
+        activeFilterCount.textContent =
+          filtered.length + (filtered.length > 1 ? ' itinéraires' : ' itinéraire');
+
+        if (filtered.length === 0) {
+          destinationsGrid.innerHTML = '';
+          emptyFilterState.classList.remove('hidden');
+          return;
+        }
+
+        emptyFilterState.classList.add('hidden');
+
+        destinationsGrid.innerHTML = filtered
+          .map((dest) => {
+            const isSaved = wishlist.includes(dest.id);
+            return `
+              <article class="dest-card group cursor-pointer flex flex-col" data-dest-id="${dest.id}">
+                <div class="dest-card-media rounded-2xl shadow-sm">
+                  <img src="${dest.image}" alt="${dest.title}" loading="lazy" />
+                  <div class="dest-card-overlay absolute inset-0 pointer-events-none"></div>
+
+                  <!-- Top Floating Country Tag + Bookmark -->
+                  <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+                    <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[0.16em] text-[#FAF8F5]">
+                      ${dest.country} · ${dest.regionLabel}
+                    </span>
+
+                    <button
+                      type="button"
+                      data-bookmark-id="${dest.id}"
+                      class="bookmark-card-btn w-9 h-9 rounded-full ${
+                        isSaved ? 'bg-[#B08D57] text-white border-[#B08D57]' : 'bg-black/35 text-white border-white/25'
+                      } backdrop-blur-md border flex items-center justify-center hover:bg-[#B08D57] transition cursor-pointer"
+                      aria-label="Sauvegarder ${dest.title}"
+                    >
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Bottom Coordinates Overlay -->
+                  <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white/85 text-[11px] font-coords z-10 pointer-events-none">
+                    <span>${dest.coords}</span>
+                    <span>${dest.durationLabel}</span>
+                  </div>
+                </div>
+
+                <!-- Card Editorial Footer (Clean max 4 data points) -->
+                <div class="pt-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-editorial text-2xl sm:text-[1.7rem] text-[#181A1B] leading-snug group-hover:text-[#1B3B4B] transition">
+                      ${dest.title}
+                    </h3>
+                  </div>
+
+                  <div class="mt-3 pt-3 border-t border-black/10 flex items-center justify-between">
+                    <span class="font-coords text-xs text-[#5C5852]">
+                      À partir de <strong class="text-[#181A1B] font-medium">${formatEuro(dest.price)}</strong>
+                    </span>
+                    <span class="dest-discover-cta text-xs uppercase tracking-[0.14em] font-medium text-[#1B3B4B]">
+                      Découvrir →
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      renderDestinations();
+
+      // Category Filter Pills
+      const filterPills = Array.from(document.querySelectorAll('#categoryFilterBar .filter-pill'));
+      function setCategoryPillUI(cat) {
+        filterPills.forEach((pill) => {
+          pill.classList.toggle('is-active', pill.getAttribute('data-filter') === cat);
+        });
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-filter');
+          activeStyleFilter = 'all';
+          activeSeasonFilter = 'all';
+          setCategoryPillUI(activeCategory);
+          renderDestinations();
+        });
+      });
+
+      document.getElementById('sortDestinations').addEventListener('change', (e) => {
+        activeSort = e.target.value;
+        renderDestinations();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        activeCategory = 'all';
+        activeStyleFilter = 'all';
+        activeSeasonFilter = 'all';
+        document.getElementById('searchRegion').value = 'all';
+        document.getElementById('searchStyle').value = 'all';
+        document.getElementById('searchSeason').value = 'all';
+        setCategoryPillUI('all');
+        renderDestinations();
+      });
+
+      // Hero Concierge Search Form Submission
+      document.getElementById('conciergeSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        activeCategory = document.getElementById('searchRegion').value;
+        activeStyleFilter = document.getElementById('searchStyle').value;
+        activeSeasonFilter = document.getElementById('searchSeason').value;
+        setCategoryPillUI(activeCategory);
+        renderDestinations();
+        document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Footer Collection Filter Links
+      document.querySelectorAll('.footer-filter-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          const cat = link.getAttribute('data-footer-filter');
+          activeCategory = cat;
+          activeStyleFilter = 'all';
+          activeSeasonFilter = 'all';
+          setCategoryPillUI(cat);
+          renderDestinations();
+        });
+      });
+
+      /* ---------------------------------------------------------
+         6. DESTINATION MODAL & BOOKMARK INTERACTIONS
+      ---------------------------------------------------------- */
+      const destinationModal = document.getElementById('destinationModal');
+
+      function openDestinationModal(destId) {
+        const dest = DESTINATIONS.find((d) => d.id === destId);
+        if (!dest) return;
+        activeModalDestId = dest.id;
+
+        document.getElementById('modalDestImg').src = dest.image;
+        document.getElementById('modalDestImg').alt = dest.title;
+        document.getElementById('modalDestRegion').textContent = `${dest.country} · ${dest.regionLabel}`;
+        document.getElementById('modalDestCoords').textContent = dest.coords;
+        document.getElementById('modalDestTitle').textContent = dest.title;
+        document.getElementById('modalDestDuration').textContent = dest.durationLabel;
+        document.getElementById('modalDestSeason').textContent = dest.seasonLabel;
+        document.getElementById('modalDestPrice').textContent = `Dès ${formatEuro(dest.price)} / pers.`;
+        document.getElementById('modalDestDesc').textContent = dest.description;
+
+        document.getElementById('modalDestDays').innerHTML = dest.days
+          .map(
+            (d) => `
+            <div class="p-4 rounded-xl bg-[#F3EFEA]/70 border border-black/8">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-editorial text-xl text-[#181A1B] font-medium">${d.title}</span>
+                <span class="font-coords text-xs text-[#B08D57]">${d.day}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5C5852] mt-1.5 leading-relaxed">${d.detail}</p>
+            </div>
+          `
+          )
+          .join('');
+
+        document.getElementById('modalDestPerks').innerHTML = dest.perks
+          .map(
+            (p) => `
+            <li class="flex items-start gap-2">
+              <span class="text-[#B08D57] mt-0.5">✦</span>
+              <span>${p}</span>
+            </li>
+          `
+          )
+          .join('');
+
+        syncModalWishlistBtn();
+        destinationModal.classList.add('is-open');
+        destinationModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDestinationModal() {
+        destinationModal.classList.remove('is-open');
+        destinationModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function syncModalWishlistBtn() {
+        const btn = document.getElementById('modalToggleWishlistBtn');
+        const isSaved = wishlist.includes(activeModalDestId);
+        btn.innerHTML = isSaved
+          ? '<span>✓ Sauvegardé dans mon Carnet</span>'
+          : '<span>+ Sauvegarder au Carnet</span>';
+        btn.classList.toggle('bg-[#F3EFEA]', isSaved);
+      }
+
+      function toggleWishlistItem(id) {
+        const idx = wishlist.indexOf(id);
+        if (idx > -1) {
+          wishlist.splice(idx, 1);
+        } else {
+          wishlist.push(id);
+        }
+        saveWishlist();
+        renderDestinations();
+        if (activeModalDestId === id) syncModalWishlistBtn();
+      }
+
+      // Event Delegation on Destinations Grid
+      destinationsGrid.addEventListener('click', (e) => {
+        const bookmarkBtn = e.target.closest('.bookmark-card-btn');
+        if (bookmarkBtn) {
+          e.stopPropagation();
+          const id = bookmarkBtn.getAttribute('data-bookmark-id');
+          toggleWishlistItem(id);
+          return;
+        }
+        const card = e.target.closest('.dest-card');
+        if (card) {
+          openDestinationModal(card.getAttribute('data-dest-id'));
+        }
+      });
+
+      document.getElementById('closeDestModalBtn').addEventListener('click', closeDestinationModal);
+      destinationModal.addEventListener('click', (e) => {
+        if (e.target === destinationModal) closeDestinationModal();
+      });
+
+      document.getElementById('modalToggleWishlistBtn').addEventListener('click', () => {
+        if (activeModalDestId) toggleWishlistItem(activeModalDestId);
+      });
+
+      document.getElementById('modalCustomizeBtn').addEventListener('click', () => {
+        const dest = DESTINATIONS.find((d) => d.id === activeModalDestId);
+        closeDestinationModal();
+        if (dest) {
+          prefillConfigurator(dest.title, dest.durationDays - 1);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         7. SIGNATURE ITINERARIES INTERACTIVE SHOWCASE
+      ---------------------------------------------------------- */
+      let activeSigKey = 'japon';
+
+      function renderSignatureVoyage(key) {
+        const data = SIGNATURE_VOYAGES[key];
+        if (!data) return;
+        activeSigKey = key;
+
+        document.getElementById('sigTitle').textContent = data.title;
+        document.getElementById('sigRouteCode').textContent = data.routeCode;
+        document.getElementById('sigPrice').textContent = data.price;
+        document.getElementById('sigBadge').textContent = data.badge;
+        document.getElementById('sigCoords').textContent = data.coords;
+        document.getElementById('sigPrivilege').textContent = data.privilege;
+        document.getElementById('sigIntro').textContent = data.intro;
+        document.getElementById('sigImage').src = data.image;
+
+        const stepsContainer = document.getElementById('sigStepsContainer');
+        stepsContainer.innerHTML = data.steps
+          .map(
+            (step, idx) => `
+            <div class="itinerary-step ${idx === 0 ? 'is-active' : ''} pl-5 py-3.5 pr-4 rounded-r-xl cursor-pointer" data-step-idx="${idx}">
+              <span class="font-coords text-[11px] text-[#B08D57] block">${step.num}</span>
+              <h4 class="font-editorial text-xl text-[#FAF8F5] mt-0.5">${step.place}</h4>
+              <p class="text-xs text-white/70 mt-1 leading-relaxed">${step.desc}</p>
+            </div>
+          `
+          )
+          .join('');
+
+        // Click on individual step updates image smoothly with subtle crossfade
+        stepsContainer.querySelectorAll('.itinerary-step').forEach((stepEl) => {
+          stepEl.addEventListener('click', () => {
+            const idx = parseInt(stepEl.getAttribute('data-step-idx'), 10);
+            stepsContainer.querySelectorAll('.itinerary-step').forEach((s) => s.classList.remove('is-active'));
+            stepEl.classList.add('is-active');
+            const sigImgEl = document.getElementById('sigImage');
+            if (data.steps[idx] && data.steps[idx].img && sigImgEl.src !== data.steps[idx].img) {
+              sigImgEl.style.opacity = '0.35';
+              setTimeout(() => {
+                sigImgEl.src = data.steps[idx].img;
+                sigImgEl.onload = () => {
+                  sigImgEl.style.opacity = '1';
+                };
+                setTimeout(() => {
+                  sigImgEl.style.opacity = '1';
+                }, 120);
+              }, 160);
+            }
+          });
+        });
+      }
+
+      renderSignatureVoyage('japon');
+
+      document.querySelectorAll('#signatureVoyageTabs .sig-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-voyage');
+          document.querySelectorAll('#signatureVoyageTabs .sig-tab').forEach((t) => {
+            if (t === tab) {
+              t.className =
+                'sig-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] bg-[#B08D57] text-[#12191D] font-semibold transition cursor-pointer';
+            } else {
+              t.className =
+                'sig-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] border border-white/20 text-white/80 hover:border-[#B08D57] transition cursor-pointer';
+            }
+          });
+          renderSignatureVoyage(key);
+        });
+      });
+
+      document.getElementById('customizeSigBtn').addEventListener('click', () => {
+        const data = SIGNATURE_VOYAGES[activeSigKey];
+        if (data) {
+          prefillConfigurator(data.destSelectValue, 12);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         8. TESTIMONIAL CAROUSEL & JOURNAL READER MODAL
+      ---------------------------------------------------------- */
+      let testimonialIdx = 0;
+      const quoteEl = document.getElementById('testimonialQuote');
+      const authorEl = document.getElementById('testimonialAuthor');
+      const tripEl = document.getElementById('testimonialTrip');
+      const indexLabelEl = document.getElementById('testimonialIndexLabel');
+
+      function showTestimonial(idx) {
+        testimonialIdx = (idx + TESTIMONIALS.length) % TESTIMONIALS.length;
+        const item = TESTIMONIALS[testimonialIdx];
+        quoteEl.style.opacity = '0';
+        setTimeout(() => {
+          quoteEl.textContent = item.quote;
+          authorEl.textContent = item.author;
+          tripEl.textContent = item.trip;
+          indexLabelEl.textContent = `0${testimonialIdx + 1} / 0${TESTIMONIALS.length}`;
+          quoteEl.style.opacity = '1';
+        }, 220);
+      }
+
+      document.getElementById('prevTestimonialBtn').addEventListener('click', () => showTestimonial(testimonialIdx - 1));
+      document.getElementById('nextTestimonialBtn').addEventListener('click', () => showTestimonial(testimonialIdx + 1));
+
+      // Journal Article Reader Modal
+      const articleModal = document.getElementById('articleModal');
+      document.querySelectorAll('[data-article]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const key = card.getAttribute('data-article');
+          const art = ARTICLES[key];
+          if (!art) return;
+          document.getElementById('articleModalTag').textContent = art.tag;
+          document.getElementById('articleModalTitle').textContent = art.title;
+          document.getElementById('articleModalByline').textContent = art.byline;
+          document.getElementById('articleModalImg').src = art.image;
+          document.getElementById('articleModalImg').alt = art.title;
+          document.getElementById('articleModalBody').innerHTML = art.paragraphs
+            .map((p) => `<p>${p}</p>`)
+            .join('');
+          articleModal.classList.add('is-open');
+          articleModal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeArticleModal() {
+        articleModal.classList.remove('is-open');
+        articleModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('closeArticleModalBtn').addEventListener('click', closeArticleModal);
+      articleModal.addEventListener('click', (e) => {
+        if (e.target === articleModal) closeArticleModal();
+      });
+
+      /* ---------------------------------------------------------
+         9. WISHLIST DRAWER ("CARNET DE SOUHAITS")
+      ---------------------------------------------------------- */
+      const wishlistDrawer = document.getElementById('wishlistDrawer');
+      const wishlistItemsContainer = document.getElementById('wishlistItemsContainer');
+      const wishlistCountBadge = document.getElementById('wishlistCountBadge');
+
+      function updateWishlistUI() {
+        wishlistCountBadge.textContent = wishlist.length.toString();
+
+        if (wishlist.length === 0) {
+          wishlistItemsContainer.innerHTML = `
+            <div class="py-12 text-center space-y-3">
+              <p class="font-editorial text-2xl text-[#181A1B]">Votre carnet est vierge.</p>
+              <p class="text-xs text-[#5C5852] max-w-xs mx-auto leading-relaxed">
+                Cliquez sur l’icône marque-page d’une destination pour conserver vos inspirations favorites.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        wishlistItemsContainer.innerHTML = wishlist
+          .map((id) => {
+            const d = DESTINATIONS.find((item) => item.id === id);
+            if (!d) return '';
+            return `
+              <div class="flex items-center gap-4 p-3 rounded-xl bg-[#F3EFEA] border border-black/8">
+                <img src="${d.image}" alt="${d.title}" class="w-16 h-20 object-cover rounded-lg shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <span class="font-coords text-[10px] uppercase text-[#B08D57] block">${d.country}</span>
+                  <h4 class="font-editorial text-lg text-[#181A1B] truncate">${d.title}</h4>
+                  <span class="font-coords text-xs text-[#5C5852]">${d.durationLabel} · Dès ${formatEuro(d.price)}</span>
+                </div>
+                <button
+                  type="button"
+                  data-remove-wish="${d.id}"
+                  class="p-2 text-[#5C5852] hover:text-[#9E3A34] cursor-pointer"
+                  aria-label="Retirer ${d.title}"
+                >
+                  ✕
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        wishlistItemsContainer.querySelectorAll('[data-remove-wish]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            toggleWishlistItem(btn.getAttribute('data-remove-wish'));
+          });
+        });
+      }
+
+      updateWishlistUI();
+
+      function openWishlistDrawer() {
+        wishlistDrawer.classList.add('is-open');
+        wishlistDrawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeWishlistDrawer() {
+        wishlistDrawer.classList.remove('is-open');
+        wishlistDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openWishlistBtn').addEventListener('click', openWishlistDrawer);
+      document.getElementById('closeWishlistBtn').addEventListener('click', closeWishlistDrawer);
+      wishlistDrawer.addEventListener('click', (e) => {
+        if (e.target === wishlistDrawer) closeWishlistDrawer();
+      });
+
+      document.getElementById('wishlistToAtelierBtn').addEventListener('click', () => {
+        closeWishlistDrawer();
+        if (wishlist.length > 0) {
+          const firstSaved = DESTINATIONS.find((d) => d.id === wishlist[0]);
+          if (firstSaved) {
+            prefillConfigurator(firstSaved.title, firstSaved.durationDays - 1);
+          }
+        }
+      });
+
+      /* ---------------------------------------------------------
+         10. MOBILE NAVIGATION DRAWER
+      ---------------------------------------------------------- */
+      const mobileMenuModal = document.getElementById('mobileMenuModal');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenuModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+      function closeMobileMenu() {
+        mobileMenuModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('closeMobileMenuBtn').addEventListener('click', closeMobileMenu);
+      mobileMenuModal.addEventListener('click', (e) => {
+        if (e.target === mobileMenuModal) closeMobileMenu();
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      /* ---------------------------------------------------------
+         11. BESPOKE ATELIER 3-STEP CONFIGURATOR
+      ---------------------------------------------------------- */
+      const stepPanels = [
+        document.getElementById('atelierStep1'),
+        document.getElementById('atelierStep2'),
+        document.getElementById('atelierStep3')
+      ];
+      const stepTabs = Array.from(document.querySelectorAll('.atelier-step-tab'));
+
+      function goToAtelierStep(stepNumber) {
+        configState.step = stepNumber;
+        stepPanels.forEach((panel, idx) => {
+          panel.classList.toggle('hidden', idx + 1 !== stepNumber);
+        });
+        stepTabs.forEach((tab, idx) => {
+          const isCurrentOrDone = idx + 1 <= stepNumber;
+          tab.classList.toggle('border-[#1B3B4B]', isCurrentOrDone);
+          tab.classList.toggle('border-black/10', !isCurrentOrDone);
+        });
+        document.getElementById('summaryStepLabel').textContent = `Étape ${stepNumber} / 3`;
+      }
+
+      function updateAtelierSummary() {
+        document.getElementById('summaryDest').textContent =
+          configState.destination === 'À définir avec mon conseiller'
+            ? 'À définir ensemble'
+            : configState.destination;
+        document.getElementById('summaryStyle').textContent = configState.style;
+        document.getElementById('summaryDurationGuests').textContent = `${configState.nights} nuits · ${configState.guests} ${
+          configState.guests > 1 ? 'voyageurs' : 'voyageur'
+        }`;
+        document.getElementById('summaryTier').textContent = configState.tier;
+
+        const estimatedPerPerson = Math.round((configState.nights * configState.nightlyRate) / 100) * 100;
+        document.getElementById('summaryEstimate').textContent = `~ ${formatEuro(estimatedPerPerson)} / pers.`;
+      }
+
+      function prefillConfigurator(destTitle, nights) {
+        const selectEl = document.getElementById('configDestination');
+        const options = Array.from(selectEl.options);
+        const matchingOption = options.find((opt) => opt.value.includes(destTitle.split(' ')[0]));
+        if (matchingOption) {
+          selectEl.value = matchingOption.value;
+          configState.destination = matchingOption.value;
+        }
+        if (nights) {
+          configState.nights = Math.min(24, Math.max(5, nights));
+          document.getElementById('configNights').value = configState.nights;
+          document.getElementById('nightsValueDisplay').textContent = `${configState.nights} nuits (${configState.nights + 1} jours)`;
+        }
+        // Pre-populate wishlist notes if multiple saved
+        if (wishlist.length > 1) {
+          const titles = wishlist
+            .map((id) => {
+              const found = DESTINATIONS.find((d) => d.id === id);
+              return found ? found.title : '';
+            })
+            .filter(Boolean)
+            .join(', ');
+          document.getElementById('clientNotes').value = `Destinations retenues dans mon carnet : ${titles}.`;
+        }
+
+        document.getElementById('atelierConfirmation').classList.add('hidden');
+        document.getElementById('bespokeAtelierForm').classList.remove('hidden');
+        goToAtelierStep(1);
+        updateAtelierSummary();
+        document.getElementById('atelier').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Step Navigation Buttons
+      document.querySelectorAll('[data-next-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToAtelierStep(parseInt(btn.getAttribute('data-next-step'), 10));
+        });
+      });
+      document.querySelectorAll('[data-prev-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToAtelierStep(parseInt(btn.getAttribute('data-prev-step'), 10));
+        });
+      });
+      stepTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          goToAtelierStep(parseInt(tab.getAttribute('data-goto-step'), 10));
+        });
+      });
+
+      // Destination Select
+      document.getElementById('configDestination').addEventListener('change', (e) => {
+        configState.destination = e.target.value;
+        updateAtelierSummary();
+      });
+
+      // Style Choice Buttons
+      document.querySelectorAll('#styleChoiceGroup .style-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          configState.style = btn.getAttribute('data-style-val');
+          document.querySelectorAll('#styleChoiceGroup .style-choice').forEach((b) => {
+            b.classList.toggle('is-selected', b === btn);
+          });
+          updateAtelierSummary();
+        });
+      });
+
+      // Duration Slider
+      document.getElementById('configNights').addEventListener('input', (e) => {
+        configState.nights = parseInt(e.target.value, 10);
+        document.getElementById('nightsValueDisplay').textContent = `${configState.nights} nuits (${configState.nights + 1} jours)`;
+        updateAtelierSummary();
+      });
+
+      // Guests Stepper
+      document.getElementById('decGuestsBtn').addEventListener('click', () => {
+        if (configState.guests > 1) {
+          configState.guests--;
+          document.getElementById('guestsCountDisplay').textContent =
+            configState.guests + (configState.guests > 1 ? ' voyageurs' : ' voyageur');
+          updateAtelierSummary();
+        }
+      });
+      document.getElementById('incGuestsBtn').addEventListener('click', () => {
+        if (configState.guests < 14) {
+          configState.guests++;
+          document.getElementById('guestsCountDisplay').textContent = `${configState.guests} voyageurs`;
+          updateAtelierSummary();
+        }
+      });
+
+      // Season Select
+      document.getElementById('configMonth').addEventListener('change', (e) => {
+        configState.season = e.target.value;
+      });
+
+      // Comfort Tier Buttons
+      document.querySelectorAll('#tierChoiceGroup .tier-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          configState.tier = btn.getAttribute('data-tier');
+          configState.nightlyRate = parseInt(btn.getAttribute('data-rate'), 10);
+          document.querySelectorAll('#tierChoiceGroup .tier-choice').forEach((b) => {
+            b.classList.toggle('is-selected', b === btn);
+          });
+          updateAtelierSummary();
+        });
+      });
+
+      // Form Submission
+      document.getElementById('bespokeAtelierForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('clientName').value.trim();
+        const emailVal = document.getElementById('clientEmail').value.trim();
+        const errorEl = document.getElementById('atelierFormError');
+
+        if (!nameVal || !emailVal || !emailVal.includes('@')) {
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        errorEl.classList.add('hidden');
+
+        const refNumber = 'MH-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const meetingMode = document.getElementById('clientMeetingMode').value;
+
+        document.getElementById('confirmClientName').textContent = nameVal;
+        document.getElementById('confirmRefCode').textContent = refNumber;
+        document.getElementById('confirmRecapBox').innerHTML = `
+          <p><strong class="text-[#181A1B]">Horizon :</strong> ${configState.destination}</p>
+          <p><strong class="text-[#181A1B]">Esprit &amp; Confort :</strong> ${configState.style} · ${configState.tier}</p>
+          <p><strong class="text-[#181A1B]">Format :</strong> ${configState.nights} nuits · ${configState.guests} voyageur(s) · ${configState.season}</p>
+          <p><strong class="text-[#181A1B]">Rendez-vous :</strong> ${meetingMode} (${emailVal})</p>
+        `;
+
+        document.getElementById('bespokeAtelierForm').classList.add('hidden');
+        document.getElementById('atelierConfirmation').classList.remove('hidden');
+      });
+
+      document.getElementById('newEsquisseBtn').addEventListener('click', () => {
+        document.getElementById('bespokeAtelierForm').reset();
+        document.getElementById('atelierConfirmation').classList.add('hidden');
+        document.getElementById('bespokeAtelierForm').classList.remove('hidden');
+        goToAtelierStep(1);
+      });
+
+      updateAtelierSummary();
+
+      /* ---------------------------------------------------------
+         12. NEWSLETTER SUBSCRIPTION & ESCAPE KEY HANDLER
+      ---------------------------------------------------------- */
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('newsletterEmail');
+        if (emailInput.value.trim()) {
+          emailInput.value = '';
+          document.getElementById('newsletterFeedback').classList.remove('hidden');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDestinationModal();
+          closeArticleModal();
+          closeWishlistDrawer();
+          closeMobileMenu();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
